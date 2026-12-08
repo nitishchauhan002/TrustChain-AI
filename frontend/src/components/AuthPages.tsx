@@ -155,6 +155,12 @@ export function AuthPage({
             </p>
           </div>
 
+          {health === null && (
+            <div className="err" role="alert" style={{ marginBottom: 12 }}>
+              Unable to reach the TrustChain backend API. Verify the backend server is online before signing in.
+            </div>
+          )}
+
           <form onSubmit={submit} noValidate className="auth-form">
             <div className="field">
               <label htmlFor="auth-username">Account Username</label>

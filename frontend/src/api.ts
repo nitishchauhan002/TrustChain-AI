@@ -1,3 +1,4 @@
+import { API_BASE_URL, buildApiUrl } from './config/api'
 import type {
   Actual,
   ApplicantForm,
@@ -17,11 +18,39 @@ import type {
   WhatIfResponse,
 } from './types'
 
-const BASE = import.meta.env.VITE_API_BASE ?? '/api'
+const TOKEN_KEY = 'tc_auth_token'
+const CSRF_KEY = 'tc_csrf_token'
 
 let onUnauthorized: (() => void) | null = null
 export function setUnauthorizedHandler(fn: () => void) {
   onUnauthorized = fn
+}
+
+function readStorage(key: string): string | null {
+  try {
+    return window.sessionStorage.getItem(key)
+  } catch {
+    return null
+  }
+}
+
+function writeStorage(key: string, val: string | null) {
+  try {
+    if (val) window.sessionStorage.setItem(key, val)
+    else window.sessionStorage.removeItem(key)
+  } catch {
+    /* ignore restricted storage environments */
+  }
+}
+
+function saveSession(res: AuthResponse) {
+  writeStorage(TOKEN_KEY, res.token || null)
+  writeStorage(CSRF_KEY, res.csrf_token || null)
+}
+
+export function clearStoredSession() {
+  writeStorage(TOKEN_KEY, null)
+  writeStorage(CSRF_KEY, null)
 }
 
 function getCookie(name: string): string | null {
@@ -31,43 +60,66 @@ function getCookie(name: string): string | null {
 
 async function call<T>(path: string, init?: RequestInit, isText = false): Promise<T> {
   const method = (init?.method ?? 'GET').toUpperCase()
+  const isAuthSubmit = path.startsWith('/v1/auth/login') || path.startsWith('/v1/auth/register')
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     ...((init?.headers as Record<string, string>) ?? {}),
   }
+  const token = readStorage(TOKEN_KEY)
+  if (token && !isAuthSubmit && !headers.Authorization) {
+    headers.Authorization = `Bearer ${token}`
+  }
   if (method !== 'GET' && method !== 'HEAD') {
-    const csrf = getCookie('tc_csrf')
+    const csrf = getCookie('tc_csrf') ?? readStorage(CSRF_KEY)
     if (csrf) headers['X-CSRF-Token'] = csrf
   }
 
-  const res = await fetch(BASE + path, {
-    credentials: 'include',
-    ...init,
-    headers,
-  })
+  let res: Response
+  try {
+    res = await fetch(buildApiUrl(path), {
+      credentials: 'include',
+      ...init,
+      headers,
+    })
+  } catch (err) {
+    if ((err as Error)?.name === 'AbortError') throw err
+    throw new Error(`Unable to connect to TrustChain backend (${API_BASE_URL}). Verify the backend service is running and reachable.`)
+  }
 
   if (!res.ok) {
-    if (res.status === 401 && !path.startsWith('/v1/auth/login') && !path.startsWith('/v1/auth/register')) {
+    if (res.status === 401 && !isAuthSubmit) {
+      clearStoredSession()
       onUnauthorized?.()
     }
-    let msg = res.statusText || `Request failed (${res.status})`
+    let msg = res.status === 401 && !isAuthSubmit
+      ? 'Session expired or invalid. Please sign in again.'
+      : res.status >= 500
+        ? `Backend service error (${res.status}). Please try again shortly.`
+        : res.statusText || `Request failed (${res.status})`
     try {
-      const body = await res.json()
-      if (typeof body.detail === 'string') {
-        msg = body.detail
-      } else if (Array.isArray(body.detail) && body.detail[0]?.msg) {
-        msg = body.detail.map((d: { loc?: string[]; msg: string }) => `${(d.loc ?? []).slice(-1)[0] ?? 'field'}: ${d.msg}`).join('; ')
-      } else if (body.detail) {
-        msg = JSON.stringify(body.detail)
+      const contentType = res.headers.get('content-type') ?? ''
+      if (contentType.includes('application/json')) {
+        const body = await res.json()
+        if (typeof body.detail === 'string') {
+          msg = body.detail
+        } else if (Array.isArray(body.detail) && body.detail[0]?.msg) {
+          msg = body.detail.map((d: { loc?: string[]; msg: string }) => `${(d.loc ?? []).slice(-1)[0] ?? 'field'}: ${d.msg}`).join('; ')
+        } else if (body.detail) {
+          msg = JSON.stringify(body.detail)
+        }
       }
     } catch {
-      /* keep status text */
+      /* keep fallback error message */
     }
     throw new Error(msg)
   }
 
   if (isText) {
     return (await res.text()) as unknown as T
+  }
+  const contentType = res.headers.get('content-type') ?? ''
+  if (!contentType.includes('application/json')) {
+    throw new Error(`Unexpected response from API (${API_BASE_URL}${path}). Verify VITE_API_URL and backend routing.`)
   }
   return res.json() as Promise<T>
 }
@@ -94,11 +146,23 @@ export function formToApplicantPayload(f: ApplicantForm) {
 export const api = {
   health: (signal?: AbortSignal) => call<Health>('/health', { signal }),
   llmCheck: () => call<LlmCheck>('/v1/llm/check', { method: 'POST' }),
-  register: (username: string, password: string, display_name: string) =>
-    call<AuthResponse>('/v1/auth/register', { method: 'POST', body: JSON.stringify({ username, password, display_name }) }),
-  login: (username: string, password: string) =>
-    call<AuthResponse>('/v1/auth/login', { method: 'POST', body: JSON.stringify({ username, password }) }),
-  logout: () => call<{ status: string }>('/v1/auth/logout', { method: 'POST' }),
+  register: async (username: string, password: string, display_name: string) => {
+    const res = await call<AuthResponse>('/v1/auth/register', { method: 'POST', body: JSON.stringify({ username, password, display_name }) })
+    saveSession(res)
+    return res
+  },
+  login: async (username: string, password: string) => {
+    const res = await call<AuthResponse>('/v1/auth/login', { method: 'POST', body: JSON.stringify({ username, password }) })
+    saveSession(res)
+    return res
+  },
+  logout: async () => {
+    try {
+      return await call<{ status: string }>('/v1/auth/logout', { method: 'POST' })
+    } finally {
+      clearStoredSession()
+    }
+  },
   me: (signal?: AbortSignal) => call<User>('/v1/auth/me', { signal }),
 
   decide: (f: ApplicantForm) =>

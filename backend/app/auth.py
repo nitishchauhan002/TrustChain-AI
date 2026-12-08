@@ -74,7 +74,7 @@ def set_session_cookies(response: Response, token: str) -> str:
         value=token,
         max_age=config.TOKEN_TTL,
         httponly=True,
-        samesite="lax",
+        samesite=config.COOKIE_SAMESITE,
         secure=config.COOKIE_SECURE,
         path="/",
     )
@@ -83,7 +83,7 @@ def set_session_cookies(response: Response, token: str) -> str:
         value=csrf,
         max_age=config.TOKEN_TTL,
         httponly=False,
-        samesite="lax",
+        samesite=config.COOKIE_SAMESITE,
         secure=config.COOKIE_SECURE,
         path="/",
     )
@@ -91,8 +91,20 @@ def set_session_cookies(response: Response, token: str) -> str:
 
 
 def clear_session_cookies(response: Response) -> None:
-    response.delete_cookie(key=SESSION_COOKIE, path="/")
-    response.delete_cookie(key=CSRF_COOKIE, path="/")
+    response.delete_cookie(
+        key=SESSION_COOKIE,
+        path="/",
+        httponly=True,
+        samesite=config.COOKIE_SAMESITE,
+        secure=config.COOKIE_SECURE,
+    )
+    response.delete_cookie(
+        key=CSRF_COOKIE,
+        path="/",
+        httponly=False,
+        samesite=config.COOKIE_SAMESITE,
+        secure=config.COOKIE_SECURE,
+    )
 
 
 def _public(row) -> dict:

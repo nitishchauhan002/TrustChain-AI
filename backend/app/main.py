@@ -27,6 +27,8 @@ app = FastAPI(
     title="TrustChain AI",
     version="1.2.0",
     description="Self-auditing AI decision engine with a tamper-evident audit trail and outcome learning.",
+    docs_url="/docs" if config.ENABLE_DOCS else None,
+    redoc_url="/redoc" if config.ENABLE_DOCS else None,
 )
 
 if config.CORS_ORIGINS:
@@ -52,6 +54,17 @@ Admin = Depends(auth.require_admin)
 
 def _ref(name: str) -> str:
     return hashlib.sha256(name.encode()).hexdigest()[:8]  # PII is never logged
+
+
+@app.get("/")
+def root():
+    return {
+        "name": app.title,
+        "version": app.version,
+        "status": "running",
+        "health_endpoint": "/health",
+        "docs_url": app.docs_url,
+    }
 
 
 @app.get("/health")

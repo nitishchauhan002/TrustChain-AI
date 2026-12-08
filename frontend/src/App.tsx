@@ -1,5 +1,5 @@
 import { Component, useCallback, useEffect, useState, type ReactNode } from 'react'
-import { api, formToApplicantPayload, setUnauthorizedHandler } from './api'
+import { api, clearStoredSession, formToApplicantPayload, setUnauthorizedHandler } from './api'
 import { AuthPage } from './components/AuthPages'
 import { DatasetEval } from './components/DatasetEval'
 import { DecisionForm } from './components/DecisionForm'
@@ -173,6 +173,7 @@ export default function App() {
     setUser(null)
     setTrace(null)
     setVer(null)
+    clearStoredSession()
     navigate('/login', true)
   }
 

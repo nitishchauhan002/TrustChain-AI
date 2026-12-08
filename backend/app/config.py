@@ -63,10 +63,13 @@ def _env_float(name: str, default: float, lo: float, hi: float) -> float:
 ENV = _env_str("TRUSTCHAIN_ENV", "development").lower()
 IS_PROD = ENV == "production"
 
-DB_PATH = _env_str("TRUSTCHAIN_DB") or str(BASE.parent / "data" / "trustchain.db")
+_railway_mount = _env_str("RAILWAY_VOLUME_MOUNT_PATH", "")
+_default_db = str(Path(_railway_mount) / "trustchain.db") if _railway_mount else str(BASE.parent / "data" / "trustchain.db")
+DB_PATH = _env_str("TRUSTCHAIN_DB") or _default_db
 POLICY_PATH = _env_str("TRUSTCHAIN_POLICY") or str(BASE / "policies.yaml")
 LOG_LEVEL = _env_str("TRUSTCHAIN_LOG_LEVEL", "INFO").upper()
 API_KEY = _env_str("TRUSTCHAIN_API_KEY", "")  # empty = service key disabled
+ENABLE_DOCS = _env_bool("TRUSTCHAIN_ENABLE_DOCS", True)
 
 # --- Groq LLM Configuration (optional; deterministic rules always available as fallback) ---
 LLM_PROVIDER = _env_str("TRUSTCHAIN_LLM_PROVIDER", "groq").lower() or "groq"
@@ -113,11 +116,21 @@ OPEN_SIGNUP = _env_bool("TRUSTCHAIN_OPEN_SIGNUP", not IS_PROD)
 ALLOW_FIRST_ADMIN = _env_bool("TRUSTCHAIN_ALLOW_FIRST_ADMIN", not IS_PROD)
 AUTH_DISABLED = False if IS_PROD else (_env_str("TRUSTCHAIN_AUTH", "on").lower() == "off")
 COOKIE_SECURE = _env_bool("TRUSTCHAIN_COOKIE_SECURE", IS_PROD)
+_default_samesite = "none" if (IS_PROD and COOKIE_SECURE) else "lax"
+_raw_samesite = _env_str("TRUSTCHAIN_COOKIE_SAMESITE", _default_samesite).lower()
+if _raw_samesite not in ("lax", "strict", "none"):
+    raise ValueError(f"Invalid TRUSTCHAIN_COOKIE_SAMESITE: {_raw_samesite!r}")
+COOKIE_SAMESITE = "lax" if (_raw_samesite == "none" and not COOKIE_SECURE) else _raw_samesite
 
 # Optional bootstrap admin for production deployments
 ADMIN_USERNAME = _env_str("TRUSTCHAIN_ADMIN_USERNAME", "")
 ADMIN_PASSWORD = _env_str("TRUSTCHAIN_ADMIN_PASSWORD", "")
 ADMIN_DISPLAY_NAME = _env_str("TRUSTCHAIN_ADMIN_DISPLAY_NAME", "System Administrator") or "System Administrator"
 
-_default_cors = "" if IS_PROD else "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080,http://127.0.0.1:8080"
-CORS_ORIGINS = [o.strip() for o in _env_str("TRUSTCHAIN_CORS_ORIGINS", _default_cors).split(",") if o.strip()]
+_prod_origins = "https://trust-chain-ai-gamma.vercel.app,http://localhost:5173,http://127.0.0.1:5173"
+_default_cors = _prod_origins if IS_PROD else f"{_prod_origins},http://localhost:8080,http://127.0.0.1:8080"
+CORS_ORIGINS = [
+    o.strip().rstrip("/")
+    for o in _env_str("TRUSTCHAIN_CORS_ORIGINS", _default_cors).split(",")
+    if o.strip() and o.strip() != "*"
+]
