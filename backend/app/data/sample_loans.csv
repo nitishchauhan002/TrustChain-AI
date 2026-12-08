@@ -1,0 +1,401 @@
+applicant_name,requested_amount,tenure_months,stated_income,income_source,credit_score,bank_avg_income,existing_emi,employment_years,employment_source,bounced_cheques,notes,outcome
+Sample-001,1203000.0,60,38100.0,self_declared,597,34500.0,6000.0,6.8,hr_letter,2,,DEFAULTED
+Sample-002,1680000.0,24,60000.0,self_declared,620,,1300.0,3.3,hr_letter,0,long-term customer,REPAID
+Sample-003,2573000.0,48,73500.0,salary_slip,605,73500.0,,5.7,self_declared,2,,DEFAULTED
+Sample-004,2946000.0,24,106500.0,salary_slip,626,,13400.0,10.2,self_declared,1,long-term customer,DEFAULTED
+Sample-005,1308000.0,60,140900.0,self_declared,844,66200.0,4000.0,5.2,self_declared,0,overdue,REPAID
+Sample-006,5272000.0,60,251700.0,self_declared,539,,6900.0,8.1,self_declared,3,litigation,DEFAULTED
+Sample-007,4421000.0,24,227400.0,self_declared,641,141500.0,36100.0,10.8,hr_letter,3,,DEFAULTED
+Sample-008,1679000.0,36,56300.0,self_declared,648,45200.0,12700.0,4.7,self_declared,0,salary delayed,REPAID
+Sample-009,1692000.0,60,71000.0,salary_slip,660,62000.0,14600.0,9.6,hr_letter,0,irregular income,REPAID
+Sample-010,2571000.0,36,91100.0,self_declared,756,91500.0,,9.9,hr_letter,0,,REPAID
+Sample-011,965000.0,60,76400.0,self_declared,712,,6600.0,5.2,hr_letter,0,,DEFAULTED
+Sample-012,1142000.0,36,172800.0,self_declared,620,,25300.0,9.1,hr_letter,0,,REPAID
+Sample-013,1165000.0,48,115300.0,salary_slip,657,105300.0,7600.0,9.6,self_declared,4,co-applicant,LATE
+Sample-014,4173000.0,24,120800.0,salary_slip,844,107400.0,9400.0,5.2,self_declared,1,,DEFAULTED
+Sample-015,1117000.0,24,70000.0,self_declared,,63200.0,8200.0,0.4,self_declared,,salary delayed,REPAID
+Sample-016,711000.0,60,40100.0,self_declared,618,37700.0,8200.0,12.8,hr_letter,1,,REPAID
+Sample-017,423000.0,48,24400.0,self_declared,730,24300.0,3500.0,0.8,self_declared,0,stable income,DEFAULTED
+Sample-018,2517000.0,36,152700.0,self_declared,713,140000.0,17200.0,9.0,self_declared,0,long-term customer,DEFAULTED
+Sample-019,1404000.0,48,154500.0,self_declared,662,,,0.4,hr_letter,,stable income,DEFAULTED
+Sample-020,384000.0,36,57300.0,self_declared,657,33400.0,2900.0,4.1,self_declared,2,,DEFAULTED
+Sample-021,819000.0,36,83400.0,self_declared,733,,18400.0,,self_declared,0,irregular income,LATE
+Sample-022,1461000.0,48,83700.0,self_declared,775,55200.0,9500.0,10.0,hr_letter,1,,REPAID
+Sample-023,1995000.0,48,202700.0,self_declared,696,122000.0,29600.0,8.9,hr_letter,3,long-term customer,DEFAULTED
+Sample-024,1126000.0,60,83100.0,salary_slip,759,70300.0,11600.0,3.8,hr_letter,1,co-applicant,DEFAULTED
+Sample-025,1313000.0,36,71800.0,self_declared,805,,11500.0,8.6,hr_letter,1,,DEFAULTED
+Sample-026,717000.0,48,116900.0,self_declared,,129100.0,7400.0,,self_declared,1,salary delayed,REPAID
+Sample-027,1274000.0,36,137000.0,self_declared,595,129600.0,10700.0,2.2,self_declared,4,,DEFAULTED
+Sample-028,642000.0,60,63300.0,self_declared,736,,8700.0,12.7,hr_letter,0,,LATE
+Sample-029,2571000.0,48,115400.0,salary_slip,801,,20600.0,1.0,hr_letter,,,DEFAULTED
+Sample-030,2391000.0,36,114100.0,salary_slip,671,97300.0,22100.0,9.6,hr_letter,,stable income,REPAID
+Sample-031,1381000.0,24,97700.0,salary_slip,668,,7500.0,1.7,self_declared,0,,DEFAULTED
+Sample-032,3998000.0,48,112300.0,self_declared,659,,2700.0,4.6,self_declared,0,overdue,DEFAULTED
+Sample-033,1513000.0,36,106400.0,self_declared,721,101600.0,20100.0,4.2,hr_letter,0,overdue,DEFAULTED
+Sample-034,2513000.0,24,80700.0,salary_slip,603,,7600.0,10.9,hr_letter,4,,DEFAULTED
+Sample-035,1187000.0,36,129800.0,self_declared,619,130300.0,5300.0,,hr_letter,1,,DEFAULTED
+Sample-036,507000.0,48,33100.0,self_declared,,,700.0,10.3,hr_letter,4,,DEFAULTED
+Sample-037,1965000.0,24,100600.0,self_declared,,64600.0,14700.0,1.9,self_declared,1,stable income,DEFAULTED
+Sample-038,2890000.0,60,130500.0,salary_slip,687,131300.0,,6.8,hr_letter,0,,DEFAULTED
+Sample-039,879000.0,60,26200.0,self_declared,691,24400.0,5700.0,4.7,self_declared,0,overdue,DEFAULTED
+Sample-040,1240000.0,24,65900.0,self_declared,718,34100.0,5000.0,10.6,self_declared,2,,DEFAULTED
+Sample-041,2985000.0,24,142300.0,self_declared,645,121900.0,,8.1,hr_letter,0,,REPAID
+Sample-042,798000.0,36,96600.0,self_declared,628,70300.0,3200.0,8.4,hr_letter,0,irregular income,DEFAULTED
+Sample-043,929000.0,24,89500.0,self_declared,775,,20900.0,7.7,self_declared,,salary delayed,LATE
+Sample-044,1673000.0,48,50100.0,salary_slip,807,52500.0,200.0,12.4,hr_letter,2,,DEFAULTED
+Sample-045,1543000.0,36,109300.0,self_declared,701,74900.0,14100.0,5.9,hr_letter,4,,DEFAULTED
+Sample-046,1621000.0,24,62300.0,salary_slip,678,,500.0,7.7,self_declared,0,,REPAID
+Sample-047,616000.0,48,36500.0,salary_slip,,34900.0,8900.0,5.7,hr_letter,0,,REPAID
+Sample-048,2448000.0,48,63600.0,salary_slip,785,68600.0,4300.0,9.7,self_declared,0,,REPAID
+Sample-049,1672000.0,36,71100.0,salary_slip,548,64700.0,6900.0,12.0,hr_letter,0,,REPAID
+Sample-050,526000.0,24,36800.0,self_declared,801,23800.0,,3.7,hr_letter,0,,DEFAULTED
+Sample-051,2966000.0,60,95300.0,salary_slip,521,83600.0,3300.0,,self_declared,0,collateral,DEFAULTED
+Sample-052,390000.0,36,67500.0,self_declared,720,70400.0,2900.0,3.5,self_declared,0,,REPAID
+Sample-053,3183000.0,36,250000.0,self_declared,601,126800.0,9200.0,7.5,hr_letter,1,,LATE
+Sample-054,3763000.0,48,119900.0,salary_slip,611,110000.0,,1.5,hr_letter,1,,DEFAULTED
+Sample-055,774000.0,60,147600.0,salary_slip,599,130100.0,16700.0,0.4,self_declared,1,,REPAID
+Sample-056,2161000.0,24,78800.0,salary_slip,793,63000.0,,6.0,hr_letter,1,litigation,REPAID
+Sample-057,1082000.0,24,153600.0,self_declared,858,,29200.0,0.5,self_declared,3,,DEFAULTED
+Sample-058,4298000.0,60,130300.0,salary_slip,683,,,4.7,hr_letter,0,irregular income,REPAID
+Sample-059,1065000.0,60,57400.0,salary_slip,677,57300.0,,9.5,hr_letter,1,co-applicant,DEFAULTED
+Sample-060,435000.0,36,38500.0,salary_slip,665,37200.0,2500.0,2.9,self_declared,0,collateral,DEFAULTED
+Sample-061,2713000.0,60,93900.0,self_declared,572,102600.0,900.0,3.1,hr_letter,0,long-term customer,REPAID
+Sample-062,2009000.0,48,69600.0,self_declared,849,,1500.0,,hr_letter,2,,DEFAULTED
+Sample-063,531000.0,60,79400.0,salary_slip,644,74300.0,13300.0,2.4,self_declared,0,,REPAID
+Sample-064,2255000.0,24,110400.0,salary_slip,489,,24400.0,1.5,self_declared,4,stable income,DEFAULTED
+Sample-065,1975000.0,36,116100.0,self_declared,779,51000.0,11000.0,6.8,hr_letter,0,stable income,REPAID
+Sample-066,2859000.0,48,122100.0,salary_slip,667,121400.0,27000.0,6.5,hr_letter,1,,DEFAULTED
+Sample-067,4213000.0,24,141000.0,self_declared,757,120700.0,31600.0,12.3,hr_letter,0,co-applicant,LATE
+Sample-068,4532000.0,48,131800.0,self_declared,624,127800.0,,,self_declared,1,collateral,REPAID
+Sample-069,3958000.0,24,142300.0,salary_slip,,140600.0,25000.0,5.5,self_declared,0,irregular income,REPAID
+Sample-070,3055000.0,60,238900.0,self_declared,,135200.0,20900.0,9.9,self_declared,0,co-applicant,REPAID
+Sample-071,907000.0,24,39200.0,self_declared,754,,2000.0,8.4,self_declared,0,stable income,DEFAULTED
+Sample-072,724000.0,60,32600.0,salary_slip,707,33400.0,7800.0,6.7,hr_letter,1,,DEFAULTED
+Sample-073,462000.0,24,66800.0,self_declared,641,48700.0,7600.0,6.7,self_declared,3,,DEFAULTED
+Sample-074,1059000.0,24,50400.0,salary_slip,681,,6300.0,1.8,self_declared,0,,REPAID
+Sample-075,1277000.0,60,41200.0,self_declared,,35400.0,5300.0,0.5,self_declared,4,,DEFAULTED
+Sample-076,1538000.0,36,36800.0,salary_slip,860,35600.0,7500.0,9.7,self_declared,0,,REPAID
+Sample-077,1202000.0,36,95300.0,salary_slip,582,84800.0,15500.0,2.1,hr_letter,,,DEFAULTED
+Sample-078,3417000.0,60,122200.0,salary_slip,709,110900.0,5900.0,12.7,hr_letter,,,LATE
+Sample-079,4938000.0,36,201500.0,self_declared,801,138200.0,27800.0,,self_declared,0,,REPAID
+Sample-080,1512000.0,36,113500.0,self_declared,562,114400.0,11300.0,6.2,hr_letter,4,overdue,DEFAULTED
+Sample-081,2517000.0,48,141900.0,self_declared,733,,,1.5,hr_letter,0,,REPAID
+Sample-082,1172000.0,60,63400.0,self_declared,,,700.0,8.8,self_declared,0,litigation,REPAID
+Sample-083,2897000.0,60,124700.0,salary_slip,566,123000.0,10900.0,3.0,self_declared,2,,DEFAULTED
+Sample-084,1095000.0,60,136800.0,salary_slip,828,128900.0,22700.0,4.5,hr_letter,0,litigation,REPAID
+Sample-085,1090000.0,60,83400.0,self_declared,661,,100.0,11.2,hr_letter,2,,REPAID
+Sample-086,1286000.0,60,81800.0,salary_slip,639,79000.0,,6.2,hr_letter,0,,REPAID
+Sample-087,356000.0,60,76800.0,self_declared,627,42100.0,100.0,5.8,self_declared,0,,REPAID
+Sample-088,5293000.0,36,117600.0,salary_slip,656,,18600.0,14.0,hr_letter,0,litigation,DEFAULTED
+Sample-089,452000.0,36,56100.0,salary_slip,627,51200.0,1400.0,10.5,self_declared,0,,DEFAULTED
+Sample-090,2433000.0,24,113700.0,self_declared,510,70200.0,4300.0,8.1,self_declared,3,,DEFAULTED
+Sample-091,1256000.0,24,37700.0,salary_slip,656,,6200.0,,hr_letter,0,,REPAID
+Sample-092,2608000.0,24,86300.0,salary_slip,860,77500.0,20900.0,,self_declared,,collateral,REPAID
+Sample-093,856000.0,48,102800.0,salary_slip,775,95800.0,7400.0,4.6,hr_letter,0,irregular income,DEFAULTED
+Sample-094,646000.0,24,90000.0,self_declared,711,90600.0,2700.0,10.0,hr_letter,0,co-applicant,DEFAULTED
+Sample-095,2374000.0,24,68900.0,salary_slip,718,59000.0,11100.0,10.4,self_declared,0,,REPAID
+Sample-096,2782000.0,60,90300.0,salary_slip,747,97500.0,20400.0,9.4,hr_letter,0,collateral,REPAID
+Sample-097,643000.0,48,51100.0,salary_slip,806,57800.0,,4.9,self_declared,0,overdue,REPAID
+Sample-098,1406000.0,24,48800.0,salary_slip,612,45100.0,8900.0,5.2,self_declared,0,,REPAID
+Sample-099,596000.0,48,154500.0,self_declared,666,77800.0,9200.0,9.1,self_declared,0,,REPAID
+Sample-100,2372000.0,48,84800.0,salary_slip,657,78100.0,20500.0,0.9,hr_letter,0,overdue,DEFAULTED
+Sample-101,1797000.0,48,142200.0,self_declared,695,,,12.2,hr_letter,2,,LATE
+Sample-102,1892000.0,24,84500.0,salary_slip,676,87800.0,10500.0,10.5,hr_letter,0,,REPAID
+Sample-103,1505000.0,48,136100.0,self_declared,579,127800.0,13800.0,8.6,self_declared,0,,REPAID
+Sample-104,2780000.0,36,149800.0,self_declared,692,100100.0,5700.0,8.3,hr_letter,4,,DEFAULTED
+Sample-105,3049000.0,36,196100.0,self_declared,588,,26300.0,5.0,self_declared,0,,REPAID
+Sample-106,1224000.0,60,97700.0,self_declared,629,62200.0,13300.0,14.3,hr_letter,,stable income,DEFAULTED
+Sample-107,2197000.0,24,155000.0,salary_slip,623,128300.0,31800.0,9.6,hr_letter,0,stable income,REPAID
+Sample-108,2856000.0,48,96400.0,self_declared,705,,25100.0,3.3,self_declared,2,,DEFAULTED
+Sample-109,2485000.0,36,144900.0,salary_slip,819,,31500.0,7.5,self_declared,0,,DEFAULTED
+Sample-110,922000.0,48,100500.0,salary_slip,705,87300.0,20900.0,11.2,hr_letter,1,salary delayed,DEFAULTED
+Sample-111,410000.0,36,67600.0,self_declared,764,56300.0,12800.0,8.0,hr_letter,0,,REPAID
+Sample-112,855000.0,24,24600.0,salary_slip,829,,800.0,7.9,hr_letter,0,co-applicant,REPAID
+Sample-113,3793000.0,36,157900.0,self_declared,644,,37100.0,5.2,self_declared,0,,REPAID
+Sample-114,162000.0,60,23500.0,self_declared,647,21100.0,4800.0,7.6,self_declared,2,stable income,DEFAULTED
+Sample-115,559000.0,36,106200.0,salary_slip,686,89600.0,200.0,6.7,hr_letter,0,stable income,REPAID
+Sample-116,1796000.0,36,135100.0,self_declared,707,92000.0,6900.0,2.0,self_declared,0,co-applicant,REPAID
+Sample-117,1880000.0,24,82500.0,self_declared,793,,11000.0,8.6,self_declared,2,,DEFAULTED
+Sample-118,467000.0,60,109500.0,self_declared,699,,21200.0,1.5,hr_letter,0,,REPAID
+Sample-119,1019000.0,24,88000.0,self_declared,593,,6900.0,4.4,self_declared,4,irregular income,DEFAULTED
+Sample-120,1386000.0,36,62100.0,salary_slip,704,62200.0,13500.0,4.8,self_declared,,,REPAID
+Sample-121,566000.0,24,31900.0,salary_slip,708,,100.0,9.6,hr_letter,0,,DEFAULTED
+Sample-122,975000.0,60,52400.0,self_declared,778,53200.0,,10.4,self_declared,1,,REPAID
+Sample-123,3050000.0,60,72300.0,salary_slip,764,81400.0,9400.0,4.7,self_declared,0,,REPAID
+Sample-124,3402000.0,48,136300.0,self_declared,780,84900.0,700.0,2.5,self_declared,,,LATE
+Sample-125,1968000.0,48,107600.0,self_declared,,69000.0,14200.0,10.5,hr_letter,0,litigation,DEFAULTED
+Sample-126,3186000.0,36,146500.0,salary_slip,710,125500.0,15200.0,4.8,hr_letter,,,DEFAULTED
+Sample-127,3298000.0,36,167800.0,self_declared,645,81400.0,15900.0,2.2,self_declared,0,,DEFAULTED
+Sample-128,1953000.0,48,68400.0,salary_slip,578,64400.0,2300.0,7.2,self_declared,4,litigation,DEFAULTED
+Sample-129,528000.0,48,41300.0,self_declared,708,26800.0,7100.0,12.5,hr_letter,0,stable income,REPAID
+Sample-130,3327000.0,60,79000.0,salary_slip,601,87300.0,8900.0,8.2,hr_letter,,irregular income,REPAID
+Sample-131,2439000.0,60,77200.0,self_declared,697,62800.0,17700.0,7.6,hr_letter,3,,LATE
+Sample-132,4518000.0,24,113700.0,salary_slip,832,,,0.7,hr_letter,2,,DEFAULTED
+Sample-133,2010000.0,48,108000.0,salary_slip,544,104700.0,12500.0,10.6,hr_letter,0,,REPAID
+Sample-134,3688000.0,48,118300.0,self_declared,690,103500.0,30000.0,7.8,hr_letter,0,overdue,REPAID
+Sample-135,1332000.0,36,221000.0,self_declared,602,151900.0,,12.5,hr_letter,0,long-term customer,REPAID
+Sample-136,3258000.0,24,93800.0,salary_slip,860,90000.0,21200.0,5.5,hr_letter,0,stable income,REPAID
+Sample-137,1148000.0,48,69400.0,salary_slip,828,77100.0,7200.0,,hr_letter,2,irregular income,DEFAULTED
+Sample-138,2549000.0,24,93800.0,salary_slip,811,101300.0,13000.0,3.0,hr_letter,,collateral,REPAID
+Sample-139,2048000.0,24,53200.0,salary_slip,610,60200.0,12500.0,4.4,hr_letter,3,,DEFAULTED
+Sample-140,463000.0,36,61000.0,self_declared,804,,3200.0,,self_declared,4,,DEFAULTED
+Sample-141,273000.0,24,45900.0,self_declared,783,53500.0,,5.7,hr_letter,2,,REPAID
+Sample-142,2076000.0,24,66400.0,salary_slip,,63600.0,13700.0,8.1,hr_letter,1,long-term customer,DEFAULTED
+Sample-143,3454000.0,60,172800.0,self_declared,710,120100.0,22900.0,4.1,hr_letter,0,,LATE
+Sample-144,2162000.0,24,86100.0,salary_slip,,83000.0,700.0,2.9,self_declared,0,litigation,DEFAULTED
+Sample-145,718000.0,48,26200.0,salary_slip,784,24600.0,2100.0,5.2,hr_letter,0,,REPAID
+Sample-146,1360000.0,36,97200.0,salary_slip,781,79300.0,8900.0,1.8,hr_letter,4,irregular income,LATE
+Sample-147,1144000.0,24,37500.0,salary_slip,818,36800.0,500.0,7.0,hr_letter,0,,REPAID
+Sample-148,4753000.0,48,153500.0,self_declared,690,145800.0,14100.0,7.6,self_declared,0,irregular income,REPAID
+Sample-149,4909000.0,24,140700.0,salary_slip,611,122700.0,6100.0,6.1,hr_letter,0,,DEFAULTED
+Sample-150,396000.0,36,43900.0,salary_slip,692,38500.0,4100.0,1.3,self_declared,0,,REPAID
+Sample-151,671000.0,60,88100.0,salary_slip,721,,,7.7,self_declared,2,,DEFAULTED
+Sample-152,1039000.0,48,61000.0,salary_slip,,56700.0,4800.0,11.9,hr_letter,1,stable income,REPAID
+Sample-153,1696000.0,36,104500.0,self_declared,853,95900.0,18800.0,8.7,hr_letter,2,,DEFAULTED
+Sample-154,548000.0,36,29000.0,salary_slip,605,27600.0,5600.0,5.7,self_declared,3,litigation,LATE
+Sample-155,2091000.0,24,227400.0,self_declared,662,149100.0,36000.0,0.5,hr_letter,1,co-applicant,DEFAULTED
+Sample-156,2047000.0,60,137900.0,salary_slip,,,17300.0,8.5,hr_letter,1,overdue,REPAID
+Sample-157,399000.0,48,22600.0,salary_slip,639,21000.0,3700.0,3.2,self_declared,,,REPAID
+Sample-158,1062000.0,60,39900.0,salary_slip,632,,8900.0,,self_declared,2,,DEFAULTED
+Sample-159,983000.0,24,83800.0,salary_slip,764,,19600.0,,hr_letter,1,long-term customer,DEFAULTED
+Sample-160,1759000.0,24,153500.0,salary_slip,664,141400.0,,5.6,hr_letter,0,,REPAID
+Sample-161,1216000.0,24,32600.0,self_declared,840,,1500.0,8.4,hr_letter,,,DEFAULTED
+Sample-162,660000.0,24,49700.0,salary_slip,576,45600.0,11800.0,14.7,hr_letter,0,,DEFAULTED
+Sample-163,3934000.0,36,125100.0,self_declared,805,120800.0,1300.0,3.6,hr_letter,,,LATE
+Sample-164,2307000.0,24,192500.0,self_declared,712,98600.0,,0.7,self_declared,4,,LATE
+Sample-165,2770000.0,36,71400.0,salary_slip,860,73800.0,500.0,7.8,hr_letter,,stable income,REPAID
+Sample-166,260000.0,24,57100.0,self_declared,689,28700.0,4200.0,9.0,self_declared,2,,DEFAULTED
+Sample-167,2383000.0,48,63600.0,salary_slip,739,66000.0,6200.0,7.9,hr_letter,3,irregular income,DEFAULTED
+Sample-168,1863000.0,24,108100.0,self_declared,721,118600.0,6900.0,1.8,hr_letter,,collateral,REPAID
+Sample-169,703000.0,36,78900.0,self_declared,640,53200.0,11500.0,10.4,self_declared,,collateral,REPAID
+Sample-170,476000.0,36,167400.0,self_declared,718,83800.0,20600.0,6.3,hr_letter,2,,DEFAULTED
+Sample-171,1091000.0,24,27600.0,salary_slip,667,25900.0,2400.0,12.4,hr_letter,0,collateral,REPAID
+Sample-172,3276000.0,48,96500.0,salary_slip,675,,14800.0,4.1,hr_letter,0,litigation,DEFAULTED
+Sample-173,1467000.0,36,120400.0,salary_slip,627,109900.0,,4.0,self_declared,0,,REPAID
+Sample-174,1105000.0,48,90300.0,salary_slip,615,88200.0,14700.0,3.0,hr_letter,0,,REPAID
+Sample-175,4588000.0,48,179500.0,self_declared,668,132600.0,,10.7,self_declared,,,REPAID
+Sample-176,1496000.0,60,50400.0,salary_slip,726,,10800.0,,hr_letter,3,,DEFAULTED
+Sample-177,3906000.0,60,108200.0,salary_slip,738,98500.0,12600.0,4.3,hr_letter,1,,DEFAULTED
+Sample-178,763000.0,48,53300.0,salary_slip,742,47900.0,3500.0,2.3,self_declared,1,co-applicant,LATE
+Sample-179,726000.0,36,145800.0,salary_slip,625,,17300.0,7.2,hr_letter,0,overdue,REPAID
+Sample-180,2375000.0,24,274600.0,self_declared,763,139800.0,31300.0,8.4,self_declared,2,overdue,DEFAULTED
+Sample-181,2420000.0,60,132400.0,self_declared,646,79800.0,18300.0,5.6,self_declared,2,irregular income,DEFAULTED
+Sample-182,959000.0,48,130300.0,self_declared,,,16900.0,2.8,self_declared,4,,DEFAULTED
+Sample-183,1504000.0,36,115300.0,salary_slip,631,102500.0,6900.0,1.0,self_declared,1,,DEFAULTED
+Sample-184,1678000.0,24,49600.0,self_declared,739,,1000.0,0.3,self_declared,0,litigation,REPAID
+Sample-185,1289000.0,60,104000.0,salary_slip,777,109900.0,,10.3,self_declared,0,,DEFAULTED
+Sample-186,1085000.0,24,28000.0,salary_slip,860,27000.0,2600.0,10.1,hr_letter,3,,DEFAULTED
+Sample-187,1639000.0,24,46500.0,self_declared,685,42000.0,1800.0,12.0,hr_letter,0,,REPAID
+Sample-188,824000.0,60,79000.0,self_declared,739,57200.0,11300.0,5.2,self_declared,4,litigation,DEFAULTED
+Sample-189,345000.0,48,68000.0,self_declared,788,65000.0,,8.5,hr_letter,0,,REPAID
+Sample-190,426000.0,48,76500.0,self_declared,615,53600.0,700.0,2.6,self_declared,,litigation,DEFAULTED
+Sample-191,1867000.0,48,49300.0,self_declared,702,47400.0,10700.0,6.4,hr_letter,0,overdue,REPAID
+Sample-192,2018000.0,36,121800.0,salary_slip,627,130800.0,11900.0,5.7,hr_letter,0,stable income,REPAID
+Sample-193,5448000.0,48,132900.0,salary_slip,811,151200.0,28300.0,3.2,hr_letter,0,,REPAID
+Sample-194,829000.0,24,22100.0,salary_slip,611,22700.0,1700.0,2.0,hr_letter,0,irregular income,DEFAULTED
+Sample-195,729000.0,36,28300.0,self_declared,647,,,8.8,self_declared,1,long-term customer,DEFAULTED
+Sample-196,2168000.0,48,119300.0,salary_slip,798,110800.0,31000.0,10.1,self_declared,3,,DEFAULTED
+Sample-197,3913000.0,48,122600.0,salary_slip,651,127500.0,,2.6,hr_letter,0,,REPAID
+Sample-198,912000.0,36,27700.0,salary_slip,860,24800.0,6000.0,7.1,hr_letter,2,irregular income,LATE
+Sample-199,1580000.0,36,161700.0,salary_slip,796,139500.0,31300.0,9.1,hr_letter,0,,LATE
+Sample-200,3153000.0,60,145900.0,self_declared,609,149200.0,20800.0,7.7,hr_letter,0,litigation,REPAID
+Sample-201,3184000.0,24,122500.0,salary_slip,657,121600.0,7400.0,5.9,hr_letter,1,salary delayed,DEFAULTED
+Sample-202,2514000.0,60,72200.0,self_declared,593,68400.0,1000.0,,hr_letter,,,REPAID
+Sample-203,674000.0,60,57300.0,salary_slip,742,55900.0,1200.0,6.5,hr_letter,0,,REPAID
+Sample-204,610000.0,48,62400.0,salary_slip,531,60500.0,800.0,3.5,self_declared,0,,REPAID
+Sample-205,1850000.0,24,153500.0,self_declared,628,91300.0,4000.0,8.3,self_declared,0,litigation,DEFAULTED
+Sample-206,1166000.0,24,154600.0,self_declared,437,88300.0,22000.0,10.5,hr_letter,0,,DEFAULTED
+Sample-207,1400000.0,36,156400.0,salary_slip,659,129700.0,16600.0,,hr_letter,0,,REPAID
+Sample-208,2508000.0,36,182600.0,self_declared,,122800.0,33000.0,4.9,hr_letter,0,,REPAID
+Sample-209,334000.0,36,35600.0,salary_slip,840,38300.0,5800.0,13.0,hr_letter,0,,REPAID
+Sample-210,559000.0,24,73200.0,salary_slip,649,67100.0,6200.0,4.3,hr_letter,2,litigation,LATE
+Sample-211,2911000.0,36,110700.0,salary_slip,799,109800.0,,5.0,self_declared,1,irregular income,REPAID
+Sample-212,726000.0,60,51400.0,salary_slip,667,53200.0,5500.0,2.4,self_declared,2,salary delayed,DEFAULTED
+Sample-213,3751000.0,48,137100.0,self_declared,701,81800.0,6600.0,1.2,hr_letter,0,,DEFAULTED
+Sample-214,1737000.0,36,101900.0,self_declared,541,,3600.0,10.9,self_declared,3,,DEFAULTED
+Sample-215,2104000.0,60,70400.0,salary_slip,616,,1000.0,14.1,hr_letter,0,,REPAID
+Sample-216,2945000.0,36,126600.0,salary_slip,,138500.0,,2.2,self_declared,0,,DEFAULTED
+Sample-217,1074000.0,24,73600.0,salary_slip,572,80300.0,,10.7,hr_letter,3,overdue,DEFAULTED
+Sample-218,2804000.0,60,145100.0,self_declared,602,133800.0,15800.0,6.8,self_declared,0,salary delayed,DEFAULTED
+Sample-219,2570000.0,60,112000.0,self_declared,498,105700.0,3400.0,8.8,hr_letter,0,,DEFAULTED
+Sample-220,662000.0,48,46400.0,self_declared,668,,8600.0,11.3,hr_letter,0,,LATE
+Sample-221,2299000.0,48,98900.0,salary_slip,624,101200.0,14500.0,10.9,hr_letter,0,,REPAID
+Sample-222,3942000.0,60,141900.0,salary_slip,567,154400.0,12700.0,12.0,hr_letter,2,,DEFAULTED
+Sample-223,1302000.0,24,89700.0,salary_slip,688,83000.0,18000.0,7.8,hr_letter,1,,DEFAULTED
+Sample-224,1580000.0,60,159700.0,self_declared,728,98400.0,9500.0,4.8,hr_letter,2,,LATE
+Sample-225,2774000.0,24,148900.0,self_declared,708,,4300.0,4.8,self_declared,2,,LATE
+Sample-226,3786000.0,24,134300.0,self_declared,696,123300.0,3000.0,6.1,self_declared,0,,REPAID
+Sample-227,2432000.0,24,67400.0,salary_slip,817,68700.0,3300.0,6.4,self_declared,1,,REPAID
+Sample-228,5225000.0,24,126700.0,salary_slip,656,,28600.0,3.2,self_declared,0,long-term customer,REPAID
+Sample-229,281000.0,60,40000.0,self_declared,860,32600.0,900.0,7.0,hr_letter,1,,LATE
+Sample-230,1296000.0,24,116300.0,salary_slip,728,109200.0,8600.0,,self_declared,,overdue,LATE
+Sample-231,1341000.0,48,82300.0,salary_slip,644,82800.0,1000.0,3.0,self_declared,2,stable income,DEFAULTED
+Sample-232,357000.0,36,36400.0,salary_slip,664,33900.0,4000.0,0.8,self_declared,0,,REPAID
+Sample-233,3669000.0,24,141300.0,salary_slip,,143100.0,8800.0,0.6,hr_letter,0,irregular income,DEFAULTED
+Sample-234,429000.0,36,28400.0,salary_slip,782,29900.0,2700.0,8.1,hr_letter,0,,REPAID
+Sample-235,816000.0,24,120900.0,self_declared,808,,26100.0,7.1,hr_letter,4,,DEFAULTED
+Sample-236,2075000.0,60,52500.0,salary_slip,742,54500.0,1600.0,10.1,hr_letter,0,litigation,REPAID
+Sample-237,3966000.0,48,92700.0,self_declared,,104800.0,10800.0,1.0,hr_letter,1,,REPAID
+Sample-238,3847000.0,60,97600.0,salary_slip,738,,1200.0,8.9,self_declared,0,overdue,REPAID
+Sample-239,2896000.0,60,97300.0,salary_slip,586,,8700.0,4.1,self_declared,0,,DEFAULTED
+Sample-240,856000.0,24,153400.0,self_declared,,135600.0,21800.0,6.6,hr_letter,,,REPAID
+Sample-241,4371000.0,24,103200.0,salary_slip,685,110400.0,7600.0,10.2,hr_letter,0,,REPAID
+Sample-242,1407000.0,36,102300.0,self_declared,612,53000.0,9000.0,,hr_letter,,,DEFAULTED
+Sample-243,2153000.0,36,72700.0,self_declared,618,72800.0,19100.0,3.5,self_declared,4,long-term customer,DEFAULTED
+Sample-244,4485000.0,60,236000.0,self_declared,620,123100.0,27600.0,2.0,hr_letter,0,salary delayed,DEFAULTED
+Sample-245,2786000.0,60,128900.0,salary_slip,687,114900.0,31400.0,1.5,hr_letter,2,collateral,DEFAULTED
+Sample-246,3971000.0,24,120500.0,salary_slip,630,117200.0,500.0,5.9,hr_letter,4,overdue,DEFAULTED
+Sample-247,2354000.0,48,68100.0,self_declared,578,77500.0,,13.4,hr_letter,0,collateral,REPAID
+Sample-248,3312000.0,60,109700.0,self_declared,721,124100.0,7100.0,0.7,hr_letter,1,,REPAID
+Sample-249,2466000.0,60,116100.0,salary_slip,629,96800.0,13500.0,,self_declared,1,litigation,DEFAULTED
+Sample-250,2374000.0,60,134700.0,self_declared,,126800.0,2700.0,3.2,self_declared,1,,DEFAULTED
+Sample-251,1455000.0,36,44100.0,self_declared,675,38300.0,2500.0,9.2,hr_letter,1,litigation,REPAID
+Sample-252,731000.0,36,56000.0,self_declared,670,51600.0,6100.0,,self_declared,1,overdue,DEFAULTED
+Sample-253,751000.0,48,25300.0,salary_slip,644,25500.0,,0.2,hr_letter,2,,DEFAULTED
+Sample-254,1441000.0,24,118800.0,self_declared,746,138000.0,,14.5,hr_letter,2,,DEFAULTED
+Sample-255,769000.0,48,36700.0,salary_slip,764,36600.0,9900.0,4.7,hr_letter,0,,LATE
+Sample-256,1140000.0,24,134000.0,salary_slip,633,,23600.0,4.1,hr_letter,0,litigation,DEFAULTED
+Sample-257,873000.0,24,127300.0,self_declared,846,113800.0,10600.0,4.5,hr_letter,0,litigation,DEFAULTED
+Sample-258,1990000.0,24,55900.0,self_declared,736,49000.0,11900.0,9.5,hr_letter,0,,REPAID
+Sample-259,1284000.0,24,33300.0,salary_slip,677,,7300.0,13.4,hr_letter,3,salary delayed,DEFAULTED
+Sample-260,911000.0,48,129000.0,salary_slip,623,,19800.0,8.4,hr_letter,0,,REPAID
+Sample-261,3100000.0,48,102300.0,salary_slip,698,89900.0,20800.0,10.9,self_declared,0,,DEFAULTED
+Sample-262,3373000.0,60,114800.0,salary_slip,774,118400.0,20900.0,4.7,self_declared,1,,DEFAULTED
+Sample-263,758000.0,48,103600.0,salary_slip,731,,,,self_declared,,overdue,DEFAULTED
+Sample-264,3604000.0,36,133600.0,salary_slip,573,110100.0,27400.0,5.6,hr_letter,2,co-applicant,DEFAULTED
+Sample-265,1626000.0,60,237400.0,self_declared,759,128600.0,12400.0,14.2,hr_letter,0,stable income,DEFAULTED
+Sample-266,4810000.0,60,138800.0,salary_slip,748,120200.0,3100.0,14.0,hr_letter,0,overdue,REPAID
+Sample-267,1349000.0,24,203700.0,self_declared,,,23100.0,10.3,hr_letter,0,litigation,REPAID
+Sample-268,2601000.0,36,159100.0,salary_slip,682,133000.0,3400.0,7.8,hr_letter,0,overdue,REPAID
+Sample-269,1345000.0,24,38300.0,salary_slip,573,32500.0,700.0,7.5,self_declared,0,,LATE
+Sample-270,1951000.0,24,73700.0,salary_slip,716,69000.0,8000.0,3.7,hr_letter,2,long-term customer,DEFAULTED
+Sample-271,4749000.0,48,139500.0,salary_slip,726,,3600.0,10.2,hr_letter,,,REPAID
+Sample-272,969000.0,24,65100.0,self_declared,754,55200.0,,1.5,self_declared,2,,LATE
+Sample-273,1451000.0,48,122500.0,self_declared,764,78900.0,15300.0,,hr_letter,1,irregular income,DEFAULTED
+Sample-274,4704000.0,24,118000.0,salary_slip,669,109400.0,22800.0,10.4,hr_letter,1,co-applicant,REPAID
+Sample-275,1008000.0,36,144100.0,salary_slip,659,135500.0,28800.0,11.5,hr_letter,1,salary delayed,DEFAULTED
+Sample-276,847000.0,60,33400.0,self_declared,777,28500.0,,12.0,hr_letter,0,salary delayed,REPAID
+Sample-277,655000.0,24,36900.0,salary_slip,774,30300.0,3500.0,3.7,hr_letter,3,,DEFAULTED
+Sample-278,3826000.0,24,248300.0,self_declared,860,,20200.0,6.8,self_declared,1,long-term customer,DEFAULTED
+Sample-279,951000.0,48,59900.0,salary_slip,645,,14300.0,1.5,self_declared,2,,DEFAULTED
+Sample-280,844000.0,48,47400.0,salary_slip,599,48600.0,4000.0,6.1,hr_letter,2,,DEFAULTED
+Sample-281,3264000.0,60,129500.0,self_declared,712,133700.0,13500.0,8.4,self_declared,0,,DEFAULTED
+Sample-282,966000.0,36,42300.0,salary_slip,706,45100.0,4300.0,4.5,self_declared,,litigation,DEFAULTED
+Sample-283,1833000.0,48,81100.0,self_declared,548,52500.0,,6.6,self_declared,1,,DEFAULTED
+Sample-284,2436000.0,24,76100.0,self_declared,696,65100.0,12500.0,1.5,hr_letter,0,salary delayed,REPAID
+Sample-285,1998000.0,48,52600.0,self_declared,711,47700.0,,10.5,self_declared,0,litigation,REPAID
+Sample-286,1500000.0,36,236100.0,self_declared,601,128900.0,26900.0,5.3,hr_letter,0,,DEFAULTED
+Sample-287,5437000.0,60,150100.0,salary_slip,836,,26600.0,13.2,hr_letter,1,irregular income,DEFAULTED
+Sample-288,1127000.0,48,42700.0,salary_slip,808,39800.0,2000.0,,hr_letter,2,salary delayed,DEFAULTED
+Sample-289,3569000.0,36,145800.0,salary_slip,811,148600.0,31900.0,9.7,self_declared,2,,LATE
+Sample-290,1122000.0,36,133800.0,salary_slip,645,137200.0,7000.0,2.8,self_declared,0,overdue,REPAID
+Sample-291,684000.0,24,124100.0,salary_slip,547,137600.0,3700.0,10.4,hr_letter,2,,DEFAULTED
+Sample-292,569000.0,24,44200.0,salary_slip,578,40100.0,2300.0,6.3,hr_letter,0,,REPAID
+Sample-293,1074000.0,48,33300.0,self_declared,726,29900.0,8800.0,4.5,hr_letter,0,salary delayed,DEFAULTED
+Sample-294,1189000.0,36,93000.0,salary_slip,657,96900.0,15000.0,8.1,hr_letter,0,,REPAID
+Sample-295,2567000.0,60,104600.0,self_declared,663,69800.0,1500.0,7.8,hr_letter,4,,DEFAULTED
+Sample-296,682000.0,60,116400.0,self_declared,484,106800.0,4000.0,3.3,hr_letter,1,,REPAID
+Sample-297,890000.0,60,46200.0,salary_slip,725,42400.0,9300.0,6.1,hr_letter,2,,DEFAULTED
+Sample-298,1147000.0,48,58100.0,salary_slip,616,50400.0,9100.0,7.1,self_declared,0,salary delayed,DEFAULTED
+Sample-299,4049000.0,24,98900.0,salary_slip,660,96900.0,19700.0,4.2,hr_letter,4,,DEFAULTED
+Sample-300,4979000.0,60,140700.0,salary_slip,752,,6900.0,7.0,self_declared,0,,DEFAULTED
+Sample-301,1938000.0,48,207900.0,self_declared,706,97300.0,26600.0,10.5,self_declared,0,,DEFAULTED
+Sample-302,660000.0,48,38300.0,self_declared,712,41100.0,5800.0,,hr_letter,0,,DEFAULTED
+Sample-303,477000.0,60,32000.0,self_declared,654,31600.0,8000.0,4.0,hr_letter,4,,DEFAULTED
+Sample-304,3494000.0,24,97900.0,self_declared,641,91500.0,9500.0,4.1,self_declared,,,REPAID
+Sample-305,449000.0,24,64900.0,self_declared,621,42600.0,11800.0,0.7,hr_letter,,,DEFAULTED
+Sample-306,2892000.0,36,104100.0,self_declared,696,89500.0,,2.5,self_declared,4,co-applicant,LATE
+Sample-307,3379000.0,48,129300.0,salary_slip,696,119700.0,2600.0,10.2,self_declared,0,,REPAID
+Sample-308,971000.0,48,28200.0,salary_slip,705,28800.0,3500.0,1.6,self_declared,0,,REPAID
+Sample-309,1051000.0,60,78500.0,salary_slip,689,81900.0,300.0,9.6,hr_letter,2,,REPAID
+Sample-310,5165000.0,36,139900.0,self_declared,784,,35000.0,10.4,self_declared,1,salary delayed,REPAID
+Sample-311,2918000.0,48,187000.0,self_declared,687,,9800.0,9.8,hr_letter,3,,DEFAULTED
+Sample-312,3011000.0,48,147000.0,salary_slip,709,138800.0,12800.0,8.0,hr_letter,1,,DEFAULTED
+Sample-313,844000.0,48,106100.0,self_declared,570,92200.0,3800.0,4.8,hr_letter,0,,REPAID
+Sample-314,3719000.0,48,148300.0,salary_slip,636,139400.0,,2.1,hr_letter,0,salary delayed,REPAID
+Sample-315,518000.0,48,85900.0,self_declared,,75200.0,21200.0,10.4,hr_letter,0,,DEFAULTED
+Sample-316,1678000.0,60,70900.0,salary_slip,662,,100.0,12.4,hr_letter,0,,REPAID
+Sample-317,1316000.0,24,86300.0,self_declared,688,,1200.0,4.6,self_declared,0,long-term customer,REPAID
+Sample-318,3826000.0,36,123200.0,salary_slip,615,103300.0,22600.0,0.2,self_declared,0,,REPAID
+Sample-319,875000.0,36,27800.0,salary_slip,714,26900.0,5100.0,,self_declared,3,irregular income,DEFAULTED
+Sample-320,1002000.0,36,33500.0,salary_slip,693,29500.0,7800.0,,hr_letter,0,irregular income,REPAID
+Sample-321,902000.0,48,54800.0,salary_slip,772,54200.0,2500.0,11.0,hr_letter,1,,REPAID
+Sample-322,1168000.0,24,86600.0,self_declared,599,62200.0,12500.0,10.3,self_declared,0,,DEFAULTED
+Sample-323,2215000.0,60,67200.0,self_declared,722,69700.0,3000.0,13.3,hr_letter,,salary delayed,REPAID
+Sample-324,2899000.0,36,96100.0,salary_slip,778,90800.0,12500.0,4.6,hr_letter,3,,LATE
+Sample-325,563000.0,24,105500.0,salary_slip,687,95900.0,23100.0,2.7,hr_letter,,,REPAID
+Sample-326,882000.0,60,180600.0,self_declared,777,113200.0,16300.0,11.6,hr_letter,0,,REPAID
+Sample-327,239000.0,36,30200.0,self_declared,740,31100.0,2100.0,5.6,self_declared,1,,REPAID
+Sample-328,461000.0,24,28000.0,salary_slip,,25100.0,2100.0,8.1,self_declared,0,,REPAID
+Sample-329,1646000.0,60,51400.0,salary_slip,687,45800.0,9600.0,14.8,hr_letter,4,long-term customer,DEFAULTED
+Sample-330,1778000.0,36,103700.0,salary_slip,690,,17500.0,7.4,self_declared,0,,REPAID
+Sample-331,3945000.0,24,97900.0,self_declared,793,,2000.0,9.9,hr_letter,3,,DEFAULTED
+Sample-332,5202000.0,60,269100.0,self_declared,656,123000.0,3700.0,1.1,self_declared,0,overdue,DEFAULTED
+Sample-333,646000.0,48,20800.0,salary_slip,689,21800.0,5400.0,0.4,self_declared,0,irregular income,DEFAULTED
+Sample-334,2074000.0,36,89100.0,salary_slip,,104100.0,4900.0,5.1,self_declared,0,irregular income,LATE
+Sample-335,3452000.0,24,168300.0,self_declared,675,,20800.0,7.4,hr_letter,2,collateral,DEFAULTED
+Sample-336,171000.0,60,49300.0,self_declared,685,,6900.0,8.4,hr_letter,,,REPAID
+Sample-337,2136000.0,36,127300.0,salary_slip,569,102500.0,11900.0,1.5,hr_letter,2,,DEFAULTED
+Sample-338,2101000.0,60,69800.0,self_declared,569,65100.0,4300.0,7.3,hr_letter,0,,REPAID
+Sample-339,3418000.0,24,77300.0,salary_slip,684,,15200.0,5.4,self_declared,0,,DEFAULTED
+Sample-340,1126000.0,24,124300.0,salary_slip,812,129300.0,31600.0,2.0,self_declared,1,,DEFAULTED
+Sample-341,866000.0,48,48300.0,self_declared,589,27200.0,1000.0,9.4,self_declared,,,LATE
+Sample-342,970000.0,60,119800.0,self_declared,712,113700.0,22900.0,1.4,self_declared,4,co-applicant,DEFAULTED
+Sample-343,1983000.0,36,211800.0,self_declared,746,102200.0,,7.7,hr_letter,0,,REPAID
+Sample-344,868000.0,48,90600.0,salary_slip,860,82500.0,22000.0,3.4,hr_letter,0,,REPAID
+Sample-345,1764000.0,24,48200.0,self_declared,704,46500.0,7700.0,8.9,hr_letter,,,DEFAULTED
+Sample-346,229000.0,48,26400.0,self_declared,797,24500.0,5400.0,,hr_letter,,stable income,REPAID
+Sample-347,1270000.0,48,38300.0,salary_slip,695,,2200.0,10.4,hr_letter,0,,REPAID
+Sample-348,2451000.0,48,73800.0,self_declared,602,68600.0,2700.0,9.2,self_declared,2,,DEFAULTED
+Sample-349,959000.0,60,37600.0,salary_slip,596,35000.0,4200.0,5.3,hr_letter,1,litigation,REPAID
+Sample-350,4316000.0,36,127700.0,salary_slip,749,119200.0,23900.0,,hr_letter,0,co-applicant,REPAID
+Sample-351,1682000.0,60,79800.0,salary_slip,662,75000.0,13100.0,0.7,hr_letter,0,overdue,DEFAULTED
+Sample-352,1952000.0,48,98200.0,self_declared,691,84500.0,10400.0,9.9,hr_letter,4,co-applicant,LATE
+Sample-353,966000.0,36,98800.0,self_declared,711,106100.0,2700.0,9.4,self_declared,0,,DEFAULTED
+Sample-354,481000.0,36,49400.0,self_declared,573,46400.0,11800.0,0.8,self_declared,0,,DEFAULTED
+Sample-355,420000.0,60,67000.0,self_declared,603,60600.0,3400.0,2.4,self_declared,0,,REPAID
+Sample-356,1823000.0,60,83300.0,self_declared,725,,14600.0,4.9,hr_letter,0,overdue,DEFAULTED
+Sample-357,3790000.0,36,98000.0,salary_slip,731,97900.0,,,hr_letter,2,long-term customer,REPAID
+Sample-358,1736000.0,36,197400.0,self_declared,737,90100.0,5700.0,1.3,hr_letter,1,,DEFAULTED
+Sample-359,978000.0,36,111000.0,self_declared,691,,18200.0,6.9,self_declared,2,stable income,DEFAULTED
+Sample-360,706000.0,60,27700.0,salary_slip,782,,2200.0,8.4,self_declared,0,,REPAID
+Sample-361,1048000.0,60,76400.0,salary_slip,683,,8600.0,7.4,hr_letter,1,,LATE
+Sample-362,958000.0,36,71500.0,self_declared,610,37200.0,6100.0,4.2,self_declared,2,stable income,DEFAULTED
+Sample-363,2097000.0,36,122500.0,self_declared,718,102500.0,17600.0,10.5,self_declared,0,,REPAID
+Sample-364,1071000.0,60,75900.0,self_declared,715,75000.0,14200.0,11.9,hr_letter,0,long-term customer,REPAID
+Sample-365,1880000.0,36,92500.0,salary_slip,751,86500.0,19300.0,11.7,hr_letter,1,,REPAID
+Sample-366,3690000.0,60,131500.0,salary_slip,734,119700.0,2700.0,9.0,self_declared,0,long-term customer,DEFAULTED
+Sample-367,929000.0,24,26200.0,salary_slip,804,27700.0,800.0,4.9,hr_letter,4,,DEFAULTED
+Sample-368,1625000.0,48,100100.0,salary_slip,772,,12700.0,1.9,self_declared,0,litigation,DEFAULTED
+Sample-369,3402000.0,60,140200.0,self_declared,644,152500.0,4100.0,10.7,hr_letter,1,,DEFAULTED
+Sample-370,4406000.0,48,98600.0,salary_slip,733,98100.0,23600.0,5.5,self_declared,0,co-applicant,REPAID
+Sample-371,2913000.0,60,103300.0,salary_slip,693,88800.0,5700.0,9.0,self_declared,1,,REPAID
+Sample-372,1499000.0,60,152800.0,salary_slip,729,130400.0,,5.4,hr_letter,,,REPAID
+Sample-373,610000.0,60,53400.0,self_declared,691,49800.0,900.0,7.5,self_declared,,,REPAID
+Sample-374,2709000.0,48,68100.0,salary_slip,638,,13700.0,7.3,self_declared,0,stable income,REPAID
+Sample-375,1433000.0,48,63900.0,salary_slip,700,,8100.0,12.3,hr_letter,0,irregular income,DEFAULTED
+Sample-376,2156000.0,36,129300.0,self_declared,490,97600.0,3900.0,7.1,self_declared,0,salary delayed,DEFAULTED
+Sample-377,2841000.0,24,96100.0,salary_slip,604,91300.0,21100.0,4.9,hr_letter,1,,DEFAULTED
+Sample-378,868000.0,36,147100.0,salary_slip,669,,9200.0,8.9,hr_letter,0,,REPAID
+Sample-379,595000.0,36,93900.0,salary_slip,729,74600.0,15900.0,4.3,hr_letter,3,,LATE
+Sample-380,1253000.0,48,85800.0,salary_slip,860,79600.0,500.0,2.1,hr_letter,1,,REPAID
+Sample-381,1299000.0,36,53000.0,self_declared,660,,9400.0,10.9,hr_letter,2,,DEFAULTED
+Sample-382,4361000.0,36,113100.0,self_declared,509,109000.0,3100.0,11.3,hr_letter,1,collateral,DEFAULTED
+Sample-383,5081000.0,48,197300.0,self_declared,686,132300.0,34300.0,,hr_letter,1,,DEFAULTED
+Sample-384,655000.0,48,91800.0,self_declared,,99600.0,,4.8,hr_letter,,,REPAID
+Sample-385,4011000.0,60,140300.0,salary_slip,597,121400.0,20000.0,,self_declared,0,irregular income,DEFAULTED
+Sample-386,4647000.0,36,134400.0,self_declared,729,134900.0,23300.0,5.5,hr_letter,1,litigation,LATE
+Sample-387,822000.0,48,126800.0,salary_slip,773,110000.0,14700.0,7.3,hr_letter,0,,REPAID
+Sample-388,727000.0,24,71400.0,salary_slip,670,73700.0,14300.0,8.6,self_declared,0,,REPAID
+Sample-389,4158000.0,36,128100.0,salary_slip,471,,20700.0,8.4,hr_letter,0,,REPAID
+Sample-390,724000.0,48,181800.0,self_declared,669,,11700.0,12.4,hr_letter,0,,LATE
+Sample-391,1451000.0,24,158600.0,self_declared,653,,5200.0,9.9,self_declared,0,stable income,REPAID
+Sample-392,2876000.0,24,192700.0,self_declared,690,109400.0,25000.0,8.8,hr_letter,0,collateral,REPAID
+Sample-393,1683000.0,60,105900.0,self_declared,622,,8800.0,1.1,hr_letter,1,,DEFAULTED
+Sample-394,5212000.0,48,150500.0,salary_slip,574,144500.0,6000.0,2.4,hr_letter,0,irregular income,REPAID
+Sample-395,2547000.0,48,90500.0,salary_slip,656,88300.0,24900.0,7.6,self_declared,0,,LATE
+Sample-396,557000.0,48,53500.0,salary_slip,684,53000.0,,12.3,hr_letter,,,REPAID
+Sample-397,1305000.0,36,37100.0,salary_slip,764,34500.0,4800.0,7.2,hr_letter,1,collateral,DEFAULTED
+Sample-398,697000.0,36,75600.0,salary_slip,562,65600.0,17600.0,7.9,hr_letter,0,collateral,REPAID
+Sample-399,5169000.0,36,128100.0,self_declared,595,116200.0,12400.0,8.7,self_declared,0,,REPAID
+Sample-400,859000.0,36,70000.0,salary_slip,714,65400.0,6200.0,7.0,self_declared,4,,DEFAULTED

@@ -1,0 +1,42 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      - TRUSTCHAIN_ENV=${TRUSTCHAIN_ENV:-development}
+      - TRUSTCHAIN_SECRET=${TRUSTCHAIN_SECRET:-}
+      - TRUSTCHAIN_TOKEN_TTL=${TRUSTCHAIN_TOKEN_TTL:-28800}
+      - TRUSTCHAIN_COOKIE_SECURE=${TRUSTCHAIN_COOKIE_SECURE:-false}
+      - TRUSTCHAIN_AUTH=${TRUSTCHAIN_AUTH:-on}
+      - TRUSTCHAIN_OPEN_SIGNUP=${TRUSTCHAIN_OPEN_SIGNUP:-true}
+      - TRUSTCHAIN_ALLOW_FIRST_ADMIN=${TRUSTCHAIN_ALLOW_FIRST_ADMIN:-true}
+      - TRUSTCHAIN_ADMIN_USERNAME=${TRUSTCHAIN_ADMIN_USERNAME:-}
+      - TRUSTCHAIN_ADMIN_PASSWORD=${TRUSTCHAIN_ADMIN_PASSWORD:-}
+      - TRUSTCHAIN_ADMIN_DISPLAY_NAME=${TRUSTCHAIN_ADMIN_DISPLAY_NAME:-System Administrator}
+      - TRUSTCHAIN_CORS_ORIGINS=${TRUSTCHAIN_CORS_ORIGINS:-http://localhost:8080}
+      - TRUSTCHAIN_API_KEY=${TRUSTCHAIN_API_KEY:-}
+      - TRUSTCHAIN_LOG_LEVEL=${TRUSTCHAIN_LOG_LEVEL:-INFO}
+      - TRUSTCHAIN_LLM_PROVIDER=${TRUSTCHAIN_LLM_PROVIDER:-groq}
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - TRUSTCHAIN_LLM_MODEL=${TRUSTCHAIN_LLM_MODEL:-openai/gpt-oss-120b}
+      - GROQ_BASE_URL=${GROQ_BASE_URL:-https://api.groq.com/openai/v1}
+      - TRUSTCHAIN_LLM_ENABLED=${TRUSTCHAIN_LLM_ENABLED:-true}
+      - TRUSTCHAIN_LLM_TEMPERATURE=${TRUSTCHAIN_LLM_TEMPERATURE:-0.0}
+      - TRUSTCHAIN_LLM_MAX_TOKENS=${TRUSTCHAIN_LLM_MAX_TOKENS:-1024}
+      - TRUSTCHAIN_LLM_TIMEOUT=${TRUSTCHAIN_LLM_TIMEOUT:-20}
+      - TRUSTCHAIN_LLM_MAX_RETRIES=${TRUSTCHAIN_LLM_MAX_RETRIES:-2}
+    volumes:
+      - tc-data:/srv/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+volumes:
+  tc-data:

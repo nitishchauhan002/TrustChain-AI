@@ -1,0 +1,16 @@
+# Policy rules are data, not code. Edit, restart, and every trace records the new version.
+version: "2026.12"
+thresholds:
+  approve_p: 0.62          # p(repay) at or above -> candidate APPROVE
+  reject_p: 0.40           # p(repay) at or below -> candidate REJECT
+  refer_confidence: 0.55   # below this confidence -> REFER_TO_HUMAN
+  interest_rate_pa: 0.12   # used to compute the proposed EMI
+  conflict_penalty: 0.10   # confidence lost per unit of conflict severity (capped at 0.30)
+  missing_critical: 0.25
+  missing_important: 0.06
+policies:
+  - {id: P-CREDIT-MIN, description: "Credit score must be at least 600", type: hard, metric: credit_score, op: gte, value: 600}
+  - {id: P-INCOME-MIN, description: "Verified monthly income must be at least 15,000", type: hard, metric: income, op: gte, value: 15000}
+  - {id: P-EMI-RATIO, description: "Total EMI must not exceed 50% of income", type: hard, metric: emi_ratio, op: lte, value: 0.5}
+  - {id: P-LOAN-MULTIPLE, description: "Loan must not exceed 60x monthly income", type: soft, metric: loan_multiple, op: lte, value: 60}
+  - {id: P-BOUNCES, description: "At most 3 bounced cheques in the last 12 months", type: soft, metric: bounced_cheques, op: lte, value: 3}
