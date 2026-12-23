@@ -3,11 +3,18 @@ import { api, clearStoredSession, formToApplicantPayload, setUnauthorizedHandler
 import { AuthPage } from './components/AuthPages'
 import { DatasetEval } from './components/DatasetEval'
 import { DecisionForm } from './components/DecisionForm'
-import { DecisionView } from './components/DecisionView'
+import { DecisionView, type DetailTab } from './components/DecisionView'
+import { LandingPage } from './components/LandingPage'
 import { Learning } from './components/Learning'
 import { Ledger } from './components/Ledger'
+import { NotificationBell } from './components/NotificationBell'
 import { Overview } from './components/Overview'
-import type { ApplicantForm, Health, Trace, User, Verify } from './types'
+import { ProductTour } from './components/ProductTour'
+import { SettingsPage } from './components/SettingsPage'
+import { AboutPage, LegalPage } from './components/StaticPages'
+import { SupportPage } from './components/SupportPage'
+import { TrustBot } from './components/TrustBot'
+import type { ApplicantForm, Health, PublicMeta, Trace, User, UserPreferences, Verify } from './types'
 
 class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
   state: { error: Error | null } = { error: null }
@@ -21,8 +28,16 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | 
           <div className="card">
             <h2>Something went wrong</h2>
             <p className="muted" style={{ marginTop: 8 }}>{this.state.error.message}</p>
-            <button type="button" className="btn" style={{ marginTop: 14 }} onClick={() => { this.setState({ error: null }); window.location.assign('/overview') }}>
-              Return to Overview
+            <button
+              type="button"
+              className="btn"
+              style={{ marginTop: 14 }}
+              onClick={() => {
+                this.setState({ error: null })
+                window.location.assign('/')
+              }}
+            >
+              Return Home
             </button>
           </div>
         </div>
@@ -33,6 +48,13 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | 
 }
 
 type Route =
+  | { page: 'landing' }
+  | { page: 'about' }
+  | { page: 'support' }
+  | { page: 'help' }
+  | { page: 'faq' }
+  | { page: 'privacy' }
+  | { page: 'terms' }
   | { page: 'login' }
   | { page: 'register' }
   | { page: 'overview' }
@@ -40,22 +62,41 @@ type Route =
   | { page: 'ledger' }
   | { page: 'learning' }
   | { page: 'dataset' }
+  | { page: 'settings' }
+
+const PUBLIC_PAGES = new Set<Route['page']>(['landing', 'about', 'support', 'help', 'faq', 'privacy', 'terms', 'login', 'register'])
 
 function parsePath(pathname: string): Route {
   const p = pathname.replace(/\/+$/, '') || '/'
+  if (p === '/') return { page: 'landing' }
+  if (p === '/about') return { page: 'about' }
+  if (p === '/support') return { page: 'support' }
+  if (p === '/help') return { page: 'help' }
+  if (p === '/faq') return { page: 'faq' }
+  if (p === '/privacy') return { page: 'privacy' }
+  if (p === '/terms') return { page: 'terms' }
   if (p === '/login') return { page: 'login' }
   if (p === '/register') return { page: 'register' }
+  if (p === '/overview') return { page: 'overview' }
   if (p === '/ledger') return { page: 'ledger' }
   if (p === '/learning') return { page: 'learning' }
   if (p === '/dataset') return { page: 'dataset' }
+  if (p === '/settings') return { page: 'settings' }
   if (p === '/decide') return { page: 'decide' }
   if (p.startsWith('/decisions/')) {
     return { page: 'decide', decisionId: decodeURIComponent(p.slice('/decisions/'.length)) }
   }
-  return { page: 'overview' }
+  return { page: 'landing' }
 }
 
 const PAGE_TITLES: Record<Route['page'], string> = {
+  landing: 'TrustChain AI 3.0',
+  about: 'About Us',
+  support: 'Customer Support',
+  help: 'Help Center',
+  faq: 'Frequently Asked Questions',
+  privacy: 'Privacy Policy',
+  terms: 'Terms of Use',
   login: 'Sign In',
   register: 'Create Account',
   overview: 'Overview',
@@ -63,6 +104,18 @@ const PAGE_TITLES: Record<Route['page'], string> = {
   ledger: 'Audit Ledger',
   learning: 'Learning & Analytics',
   dataset: 'Dataset Evaluation',
+  settings: 'Profile & Settings',
+}
+
+const DEFAULT_PREFS: UserPreferences = {
+  language: 'auto',
+  voice_rate: 1.0,
+  voice_name: '',
+  auto_speak: false,
+  theme: 'light',
+  notifications_enabled: true,
+  tour_completed: false,
+  save_history: true,
 }
 
 export default function App() {
@@ -70,6 +123,8 @@ export default function App() {
   const [user, setUser] = useState<User | null>(null)
   const [authReady, setAuthReady] = useState(false)
   const [health, setHealth] = useState<Health | null>(null)
+  const [publicMeta, setPublicMeta] = useState<PublicMeta | null>(null)
+  const [prefs, setPrefs] = useState<UserPreferences>(DEFAULT_PREFS)
   const [ver, setVer] = useState<Verify | null>(null)
   const [version, setVersion] = useState(0)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
@@ -79,14 +134,27 @@ export default function App() {
   const [busyDecide, setBusyDecide] = useState(false)
   const [busyTrace, setBusyTrace] = useState(false)
   const [err, setErr] = useState('')
+  const [externalDraft, setExternalDraft] = useState<{ seq: number; fields: Partial<ApplicantForm> } | null>(null)
+  const [requestedTab, setRequestedTab] = useState<{ seq: number; tab: DetailTab } | null>(null)
+  const [learningSubTab, setLearningSubTab] = useState<'model' | 'agent'>('model')
+  const [externalWhatIf, setExternalWhatIf] = useState<{ seq: number; changes: Record<string, unknown> } | null>(null)
+  const [externalBotPrompt, setExternalBotPrompt] = useState<{ seq: number; text: string } | null>(null)
+  const [botDocked, setBotDocked] = useState(false)
+  const [tourPrompt, setTourPrompt] = useState(false)
+  const [tourStep, setTourStep] = useState<number | null>(null)
 
   const navigate = useCallback((path: string, replace = false) => {
-    if (window.location.pathname !== path) {
-      if (replace) window.history.replaceState(null, '', path)
-      else window.history.pushState(null, '', path)
+    const cleanPath = path.startsWith('/#') ? '/' : path
+    if (window.location.pathname !== cleanPath) {
+      if (replace) window.history.replaceState(null, '', cleanPath)
+      else window.history.pushState(null, '', cleanPath)
     }
-    setRoute(parsePath(path))
+    setRoute(parsePath(cleanPath))
     setMobileNavOpen(false)
+    if (path.startsWith('/#')) {
+      const targetId = path.slice(2)
+      setTimeout(() => document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' }), 60)
+    }
   }, [])
 
   useEffect(() => {
@@ -98,23 +166,32 @@ export default function App() {
   useEffect(() => {
     setUnauthorizedHandler(() => {
       setUser(null)
-      navigate('/login', true)
+      const cur = parsePath(window.location.pathname).page
+      if (!PUBLIC_PAGES.has(cur)) {
+        navigate('/login', true)
+      }
     })
   }, [navigate])
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = prefs.theme === 'dark' ? 'dark' : 'light'
+  }, [prefs.theme])
+
   const bump = useCallback(() => setVersion((v) => v + 1), [])
 
-  // Bootstrap health and current authenticated session
+  // Bootstrap health, public meta, and current authenticated session
   useEffect(() => {
     let cancelled = false
     const ctrl = new AbortController()
     Promise.all([
       api.health(ctrl.signal).catch(() => null),
       api.me(ctrl.signal).catch(() => null),
-    ]).then(([h, u]) => {
+      api.publicMeta(ctrl.signal).catch(() => null),
+    ]).then(([h, u, pm]) => {
       if (cancelled) return
       setHealth(h)
       setUser(u)
+      setPublicMeta(pm)
       setAuthReady(true)
     })
     return () => {
@@ -122,6 +199,24 @@ export default function App() {
       ctrl.abort()
     }
   }, [])
+
+  // Load user preferences & tour status on sign in
+  useEffect(() => {
+    if (!user) {
+      setPrefs(DEFAULT_PREFS)
+      setTourPrompt(false)
+      setTourStep(null)
+      return
+    }
+    const ctrl = new AbortController()
+    api.getPreferences(ctrl.signal)
+      .then((p) => {
+        setPrefs(p)
+        setTourPrompt(!p.tour_completed)
+      })
+      .catch(() => null)
+    return () => ctrl.abort()
+  }, [user])
 
   // Keep verification badge fresh while logged in
   useEffect(() => {
@@ -134,7 +229,7 @@ export default function App() {
   // Redirect guards once auth state is resolved
   useEffect(() => {
     if (!authReady) return
-    if (!user && route.page !== 'login' && route.page !== 'register') {
+    if (!user && !PUBLIC_PAGES.has(route.page)) {
       navigate('/login', true)
     } else if (user && (route.page === 'login' || route.page === 'register')) {
       navigate('/overview', true)
@@ -173,6 +268,7 @@ export default function App() {
     setUser(null)
     setTrace(null)
     setVer(null)
+    setBotDocked(false)
     clearStoredSession()
     navigate('/login', true)
   }
@@ -206,6 +302,59 @@ export default function App() {
     }
   }
 
+  const handleAgentNavigate = useCallback(
+    (path: string, tab?: string) => {
+      if (path === '/decide' && trace && tab) {
+        navigate(`/decisions/${encodeURIComponent(trace.decision_id)}`)
+      } else {
+        navigate(path)
+      }
+      if (path === '/learning' && tab === 'agent_analytics') {
+        setLearningSubTab('agent')
+      } else if (path === '/learning') {
+        setLearningSubTab('model')
+      }
+      if (tab && ['overview', 'evidence', 'reasoning', 'policies', 'graph', 'whatif', 'outcome', 'trace'].includes(tab)) {
+        setRequestedTab((prev) => ({ seq: (prev?.seq ?? 0) + 1, tab: tab as DetailTab }))
+      }
+    },
+    [navigate, trace],
+  )
+
+  const handleApplyFormDraft = useCallback(
+    (fields: Partial<ApplicantForm>) => {
+      navigate('/decide')
+      setExternalDraft((prev) => ({ seq: (prev?.seq ?? 0) + 1, fields }))
+    },
+    [navigate],
+  )
+
+  const handleApplyWhatIf = useCallback(
+    (decisionId: string, changes: Record<string, unknown>) => {
+      navigate(`/decisions/${encodeURIComponent(decisionId)}`)
+      setRequestedTab((prev) => ({ seq: (prev?.seq ?? 0) + 1, tab: 'whatif' }))
+      setExternalWhatIf((prev) => ({ seq: (prev?.seq ?? 0) + 1, changes }))
+    },
+    [navigate],
+  )
+
+  const askTrustBotFromSupport = useCallback((question: string) => {
+    setExternalBotPrompt((prev) => ({ seq: (prev?.seq ?? 0) + 1, text: question }))
+  }, [])
+
+  const finishOrDismissTour = async () => {
+    setTourStep(null)
+    setTourPrompt(false)
+    if (!user) return
+    const next = { ...prefs, tour_completed: true }
+    setPrefs(next)
+    try {
+      await api.savePreferences(next)
+    } catch {
+      /* ignore */
+    }
+  }
+
   if (!authReady) {
     return (
       <div className="boot-screen">
@@ -214,6 +363,50 @@ export default function App() {
           <p className="muted">Connecting to TrustChain AI…</p>
         </div>
       </div>
+    )
+  }
+
+  // Standalone public pages (accessible logged out or logged in via public routes)
+  const renderStandalonePublic = () => {
+    if (route.page === 'landing') {
+      return <LandingPage user={user} meta={publicMeta} onNavigate={navigate} />
+    }
+    if (route.page === 'about' && !user) {
+      return <AboutPage user={null} meta={publicMeta} onNavigate={navigate} />
+    }
+    if ((route.page === 'support' || route.page === 'help' || route.page === 'faq') && !user) {
+      return (
+        <SupportPage
+          user={null}
+          meta={publicMeta}
+          initialMode={route.page === 'faq' ? 'faq' : 'help'}
+          onNavigate={navigate}
+          onAskTrustBot={askTrustBotFromSupport}
+        />
+      )
+    }
+    if (route.page === 'privacy' || route.page === 'terms') {
+      return <LegalPage kind={route.page} user={user} meta={publicMeta} onNavigate={navigate} />
+    }
+    return null
+  }
+
+  const standalonePublic = renderStandalonePublic()
+  if (standalonePublic) {
+    return (
+      <ErrorBoundary>
+        {standalonePublic}
+        <TrustBot
+          user={user}
+          page={route.page}
+          trace={trace}
+          prefs={prefs}
+          externalPrompt={externalBotPrompt}
+          onNavigate={handleAgentNavigate}
+          onApplyFormDraft={handleApplyFormDraft}
+          onApplyWhatIf={handleApplyWhatIf}
+        />
+      </ErrorBoundary>
     )
   }
 
@@ -226,6 +419,16 @@ export default function App() {
           health={health}
           onSuccess={handleAuthSuccess}
           onSwitchMode={(next) => navigate(next === 'register' ? '/register' : '/login')}
+          onNavigate={navigate}
+        />
+        <TrustBot
+          user={null}
+          page={route.page}
+          trace={null}
+          externalPrompt={externalBotPrompt}
+          onNavigate={handleAgentNavigate}
+          onApplyFormDraft={handleApplyFormDraft}
+          onApplyWhatIf={handleApplyWhatIf}
         />
       </ErrorBoundary>
     )
@@ -237,22 +440,27 @@ export default function App() {
     { page: 'ledger', path: '/ledger', label: 'Audit Ledger' },
     { page: 'learning', path: '/learning', label: 'Learning & Analytics' },
     { page: 'dataset', path: '/dataset', label: 'Dataset Evaluation', adminOnly: true },
+    { page: 'support', path: '/support', label: 'Customer Support' },
+    { page: 'about', path: '/about', label: 'About Us' },
+    { page: 'settings', path: '/settings', label: 'Profile & Settings' },
   ]
 
   return (
     <ErrorBoundary>
-      <div className="shell">
+      <div className={`shell ${botDocked ? 'with-dock' : ''}`}>
         {mobileNavOpen && <div className="drawer-backdrop" onClick={() => setMobileNavOpen(false)} aria-hidden="true" />}
 
         <aside className={`side ${mobileNavOpen ? 'open' : ''}`} aria-label="Sidebar Navigation">
           <div className="brand">
-            <div className="brand-row">
-              <span className="logo-mark" aria-hidden="true">TC</span>
-              <div>
-                <strong>TrustChain AI</strong>
-                <small>Transparent Decisions. Accountable Intelligence.</small>
+            <button type="button" className="brand-btn" onClick={() => navigate('/')}>
+              <div className="brand-row">
+                <span className="logo-mark" aria-hidden="true">TC</span>
+                <div>
+                  <strong>TrustChain AI</strong>
+                  <small>v3.0 · Transparent &amp; Accountable</small>
+                </div>
               </div>
-            </div>
+            </button>
           </div>
 
           <nav className="nav" aria-label="Primary sections">
@@ -308,10 +516,8 @@ export default function App() {
                   className={`status-pill ${health.llm_enabled ? 'llm-ready' : 'llm-off'}`}
                   title={
                     health.llm_enabled
-                      ? `Groq LLM note extraction configured (${health.llm_model ?? 'openai/gpt-oss-120b'})`
-                      : health.llm_feature_enabled === false
-                        ? 'LLM extraction disabled via config; deterministic keyword rules active'
-                        : 'GROQ_API_KEY not configured; deterministic keyword rules active'
+                      ? `Groq LLM active (${health.llm_model ?? 'openai/gpt-oss-120b'})`
+                      : 'Deterministic fallback active'
                   }
                 >
                   {health.llm_enabled
@@ -322,6 +528,7 @@ export default function App() {
             </div>
 
             <div className="topbar-right">
+              <NotificationBell version={version} onNavigate={(p) => navigate(p)} />
               <div className="user-pill">
                 <span className="user-name">{user.display_name}</span>
                 <span className={`badge ${user.role === 'admin' ? 'b-chain' : 'b-unk'}`}>{user.role}</span>
@@ -333,6 +540,22 @@ export default function App() {
           </header>
 
           <main className="main">
+            <ProductTour
+              stepIdx={tourStep}
+              showPrompt={tourPrompt}
+              onStart={() => {
+                setTourPrompt(false)
+                setTourStep(0)
+                navigate('/overview')
+              }}
+              onDismissPrompt={() => void finishOrDismissTour()}
+              onStepChange={(idx, p) => {
+                setTourStep(idx)
+                navigate(p)
+              }}
+              onFinish={() => void finishOrDismissTour()}
+            />
+
             {route.page === 'overview' && (
               <Overview
                 version={version}
@@ -360,8 +583,8 @@ export default function App() {
                   <div className="pagehead">
                     <h1>Loan Decision &amp; Explainable Trace</h1>
                     <p>
-                      Submit an application to compute deterministic risk probability, confidence, evidence provenance, conflicts, missing
-                      information, policy rules, and a tamper-evident audit block.
+                      Submit an application or preview extracted document fields to compute deterministic risk probability, confidence,
+                      evidence provenance, conflicts, policy rules, and a tamper-evident audit block.
                     </p>
                   </div>
                   <div className="split">
@@ -371,6 +594,7 @@ export default function App() {
                       isModifiedSinceTrace={isModifiedSinceTrace}
                       initialApplicant={trace?.applicant ?? null}
                       hydrateKey={trace?.decision_id ?? ''}
+                      externalDraft={externalDraft}
                       onFormChange={setDraftForm}
                       onSubmit={(f) => void runDecision(f)}
                     />
@@ -388,6 +612,8 @@ export default function App() {
                         <DecisionView
                           key={trace.decision_id}
                           trace={trace}
+                          requestedTab={requestedTab}
+                          externalWhatIf={externalWhatIf}
                           onChanged={(t) => {
                             setTrace(t)
                             bump()
@@ -413,7 +639,36 @@ export default function App() {
             )}
 
             {route.page === 'learning' && (
-              <Learning version={version} role={user.role} onNavigate={(p) => navigate(p)} />
+              <Learning version={version} role={user.role} initialSubTab={learningSubTab} onNavigate={(p) => navigate(p)} />
+            )}
+
+            {(route.page === 'support' || route.page === 'help' || route.page === 'faq') && (
+              <SupportPage
+                user={user}
+                meta={publicMeta}
+                initialMode={route.page === 'faq' ? 'faq' : 'help'}
+                onNavigate={navigate}
+                onAskTrustBot={askTrustBotFromSupport}
+                onNotifyChanged={bump}
+              />
+            )}
+
+            {route.page === 'about' && (
+              <AboutPage user={user} meta={publicMeta} standalone={false} onNavigate={navigate} />
+            )}
+
+            {route.page === 'settings' && (
+              <SettingsPage
+                user={user}
+                prefs={prefs}
+                onUserUpdated={setUser}
+                onPrefsUpdated={setPrefs}
+                onRestartTour={() => {
+                  setTourPrompt(false)
+                  setTourStep(0)
+                  navigate('/overview')
+                }}
+              />
             )}
 
             {route.page === 'dataset' && (
@@ -434,6 +689,19 @@ export default function App() {
             )}
           </main>
         </div>
+
+        <TrustBot
+          user={user}
+          page={route.page}
+          trace={trace}
+          prefs={prefs}
+          docked={botDocked}
+          externalPrompt={externalBotPrompt}
+          onToggleDock={() => setBotDocked((d) => !d)}
+          onNavigate={handleAgentNavigate}
+          onApplyFormDraft={handleApplyFormDraft}
+          onApplyWhatIf={handleApplyWhatIf}
+        />
       </div>
     </ErrorBoundary>
   )

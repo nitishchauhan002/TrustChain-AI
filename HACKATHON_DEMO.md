@@ -26,10 +26,9 @@
 
 ## 3-Minute Live Walkthrough
 
-### 1. Architecture & AI Status Overview (20s)
-- Sign in (or register the first Admin account).
-- Point out the topbar status pills: `Engine Online · trustchain-1.0` and `AI Notes: Groq (openai/gpt-oss-120b)` (or `Deterministic Fallback` when no key is present).
-- In **AI Notes Extraction Status**, click **Verify Groq Connection** (Admin) to prove live API verification without ever exposing `GROQ_API_KEY`.
+### 1. Public Portal, Onboarding & Architecture Overview (20s)
+- Open `/` to briefly show the TrustChain AI 3.0 public landing page, synthetic preview, and Help Center (`/support`), then sign in (or register).
+- Point out the topbar status pills: `Engine Online · trustchain-1.0`, `AI Notes: Groq (openai/gpt-oss-120b)`, and Notification Bell; show TrustBot 3.0 in the bottom-right corner.
 
 ### 2. Clean Applicant → `APPROVE` (25s)
 - Go to **New Decision**, keep **Clean applicant**, click **Analyze Application**.

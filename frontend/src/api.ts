@@ -1,19 +1,33 @@
 import { API_BASE_URL, buildApiUrl } from './config/api'
 import type {
   Actual,
+  AgentAnalytics,
+  AgentChatResponse,
+  AgentConversation,
+  AgentHistoryResponse,
+  AgentLanguage,
+  AgentRuntimeConfig,
+  AgentStatus,
+  AgentWhatIfComparison,
   ApplicantForm,
   AuthResponse,
   DecisionSummary,
+  DocumentExtractionResult,
   Health,
+  HelpArticle,
   ImportReport,
   LedgerRow,
   LlmCheck,
   Metrics,
   MultiseedBenchmark,
+  NotificationFeed,
   Outcome,
+  PublicMeta,
   Sim,
+  SupportTicket,
   Trace,
   User,
+  UserPreferences,
   Verify,
   WhatIfResponse,
 } from './types'
@@ -206,4 +220,239 @@ export const api = {
   simulate: (n: number, seed: number, reset = true) =>
     call<Sim>('/v1/simulate', { method: 'POST', body: JSON.stringify({ n, seed, reset }) }),
   reset: () => call<{ status: string }>('/v1/reset', { method: 'POST', body: JSON.stringify({ confirm: true }) }),
+
+  agentStatus: (signal?: AbortSignal) => call<AgentStatus>('/v1/agent/status', { signal }),
+  agentChat: (body: {
+    message: string
+    conversation_id?: string | null
+    context: { page: string; decision_id?: string | null; active_tab?: string | null }
+    language: AgentLanguage
+    voice_used?: boolean
+    concise?: boolean
+  }) =>
+    call<AgentChatResponse>('/v1/agent/chat', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  agentChatStream: async (
+    body: {
+      message: string
+      conversation_id?: string | null
+      context: { page: string; decision_id?: string | null; active_tab?: string | null }
+      language: AgentLanguage
+      voice_used?: boolean
+      concise?: boolean
+    },
+    handlers: {
+      onActivity?: (ev: Record<string, unknown>) => void
+      onDelta?: (chunk: string) => void
+      onDone?: (res: AgentChatResponse) => void
+    },
+    signal?: AbortSignal,
+  ): Promise<AgentChatResponse> => {
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+    const token = readStorage(TOKEN_KEY)
+    if (token) headers.Authorization = `Bearer ${token}`
+    const csrf = getCookie('tc_csrf') ?? readStorage(CSRF_KEY)
+    if (csrf) headers['X-CSRF-Token'] = csrf
+
+    const res = await fetch(buildApiUrl('/v1/agent/chat/stream'), {
+      method: 'POST',
+      credentials: 'include',
+      headers,
+      body: JSON.stringify(body),
+      signal,
+    })
+    if (!res.ok || !res.body) {
+      if (res.status === 409) {
+        const direct = await api.agentChat(body)
+        handlers.onDone?.(direct)
+        return direct
+      }
+      throw new Error(`Stream failed (${res.status})`)
+    }
+    const reader = res.body.getReader()
+    const decoder = new TextDecoder()
+    let buf = ''
+    let finalRes: AgentChatResponse | null = null
+    while (true) {
+      const { value, done } = await reader.read()
+      if (done) break
+      buf += decoder.decode(value, { stream: true })
+      const blocks = buf.split('\n\n')
+      buf = blocks.pop() ?? ''
+      for (const blk of blocks) {
+        let evName = 'message'
+        let dataLine = ''
+        for (const ln of blk.split('\n')) {
+          if (ln.startsWith('event:')) evName = ln.slice(6).trim()
+          else if (ln.startsWith('data:')) dataLine += ln.slice(5).trim()
+        }
+        if (!dataLine) continue
+        const parsed = JSON.parse(dataLine)
+        if (evName === 'activity') handlers.onActivity?.(parsed)
+        else if (evName === 'delta') handlers.onDelta?.(String(parsed.chunk ?? ''))
+        else if (evName === 'done') {
+          finalRes = parsed as AgentChatResponse
+          handlers.onDone?.(finalRes)
+        }
+      }
+    }
+    if (!finalRes) throw new Error('Stream ended unexpectedly')
+    return finalRes
+  },
+  agentWhatIfConfirm: (decision_id: string, changes: Record<string, unknown>) =>
+    call<AgentWhatIfComparison>('/v1/agent/whatif-confirm', {
+      method: 'POST',
+      body: JSON.stringify({ decision_id, changes }),
+    }),
+  agentHistory: (conversationId?: string | null, signal?: AbortSignal) =>
+    call<AgentHistoryResponse>(
+      conversationId ? `/v1/agent/history?conversation_id=${encodeURIComponent(conversationId)}` : '/v1/agent/history',
+      { signal },
+    ),
+  agentClearHistory: (conversationId?: string | null) =>
+    call<{ deleted: number; conversation_id: string | null }>(
+      conversationId ? `/v1/agent/history?conversation_id=${encodeURIComponent(conversationId)}` : '/v1/agent/history',
+      { method: 'DELETE' },
+    ),
+  agentConversations: (q = '', signal?: AbortSignal) =>
+    call<AgentConversation[]>(`/v1/agent/conversations?q=${encodeURIComponent(q)}`, { signal }),
+  agentCreateConversation: (title = 'New Chat', decision_id?: string | null) =>
+    call<{ conversation_id: string; title: string; decision_id?: string | null }>('/v1/agent/conversations', {
+      method: 'POST',
+      body: JSON.stringify({ title, decision_id: decision_id ?? null }),
+    }),
+  agentRenameConversation: (conversationId: string, title: string) =>
+    call<{ conversation_id: string; title: string }>(
+      `/v1/agent/conversations/${encodeURIComponent(conversationId)}`,
+      { method: 'PATCH', body: JSON.stringify({ title }) },
+    ),
+  agentDeleteConversation: (conversationId: string) =>
+    call<{ deleted: number; conversation_id: string }>(
+      `/v1/agent/conversations/${encodeURIComponent(conversationId)}`,
+      { method: 'DELETE' },
+    ),
+  agentFeedback: (conversation_id: string, feedback: 'up' | 'down', message_id?: number | null, request_id?: string) =>
+    call<{ status: string; feedback: string }>('/v1/agent/feedback', {
+      method: 'POST',
+      body: JSON.stringify({ conversation_id, feedback, message_id: message_id ?? null, request_id }),
+    }),
+  agentPublicHelp: (message: string, language: AgentLanguage) =>
+    call<AgentChatResponse>('/v1/agent/public-help', {
+      method: 'POST',
+      body: JSON.stringify({ message, language }),
+    }),
+
+  publicMeta: (signal?: AbortSignal) => call<PublicMeta>('/v1/public/meta', { signal }),
+  helpArticles: (q = '', category = '', signal?: AbortSignal) =>
+    call<{ articles: HelpArticle[] }>(`/v1/help/articles?q=${encodeURIComponent(q)}&category=${encodeURIComponent(category)}`, { signal }),
+  publicContact: (body: { full_name: string; email: string; subject: string; message: string }) =>
+    call<{ reference_id: string; status: string; message: string }>('/v1/support/contact', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  createTicket: (body: {
+    subject: string
+    category: string
+    description: string
+    priority: string
+    contact_email: string
+    attachment_name?: string | null
+  }) =>
+    call<SupportTicket>('/v1/support/tickets', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  myTickets: (signal?: AbortSignal) => call<SupportTicket[]>('/v1/support/tickets', { signal }),
+  getTicket: (id: string, signal?: AbortSignal) => call<SupportTicket>(`/v1/support/tickets/${encodeURIComponent(id)}`, { signal }),
+  addTicketMessage: (id: string, message: string) =>
+    call<SupportTicket>(`/v1/support/tickets/${encodeURIComponent(id)}/messages`, {
+      method: 'POST',
+      body: JSON.stringify({ message }),
+    }),
+  updateTicketStatus: (id: string, status: string, assigned_to?: string | null) =>
+    call<SupportTicket>(`/v1/support/tickets/${encodeURIComponent(id)}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status, assigned_to: assigned_to ?? null }),
+    }),
+  adminTickets: (filters: { category?: string; status?: string; priority?: string; q?: string } = {}, signal?: AbortSignal) => {
+    const sp = new URLSearchParams()
+    if (filters.category) sp.set('category', filters.category)
+    if (filters.status) sp.set('status', filters.status)
+    if (filters.priority) sp.set('priority', filters.priority)
+    if (filters.q) sp.set('q', filters.q)
+    return call<SupportTicket[]>(`/v1/admin/support/tickets?${sp.toString()}`, { signal })
+  },
+
+  notifications: (signal?: AbortSignal) => call<NotificationFeed>('/v1/notifications', { signal }),
+  markNotificationsRead: (id?: number) =>
+    call<{ updated: number }>('/v1/notifications/read', {
+      method: 'POST',
+      body: JSON.stringify(id != null ? { id } : {}),
+    }),
+
+  getPreferences: (signal?: AbortSignal) => call<UserPreferences>('/v1/profile/preferences', { signal }),
+  savePreferences: (prefs: UserPreferences) =>
+    call<UserPreferences>('/v1/profile/preferences', { method: 'PUT', body: JSON.stringify(prefs) }),
+  updateProfile: (display_name: string) =>
+    call<User>('/v1/profile', { method: 'PUT', body: JSON.stringify({ display_name }) }),
+  changePassword: (current_password: string, new_password: string) =>
+    call<{ status: string }>('/v1/profile/change-password', {
+      method: 'POST',
+      body: JSON.stringify({ current_password, new_password }),
+    }),
+
+  downloadDecisionPdf: async (decisionId: string) => {
+    const headers: Record<string, string> = {}
+    const token = readStorage(TOKEN_KEY)
+    if (token) headers.Authorization = `Bearer ${token}`
+    const res = await fetch(buildApiUrl(`/v1/decisions/${encodeURIComponent(decisionId)}/report.pdf`), {
+      credentials: 'include',
+      headers,
+    })
+    if (!res.ok) throw new Error(`Unable to download PDF report (${res.status})`)
+    const blob = await res.blob()
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `TrustChain-${decisionId}-Report.pdf`
+    link.click()
+    URL.revokeObjectURL(url)
+  },
+
+  extractDocument: async (file: File, category: string, allowExternalOcr: boolean): Promise<DocumentExtractionResult> => {
+    const formData = new FormData()
+    formData.append('file', file)
+    formData.append('category', category)
+    formData.append('allow_external_ocr', String(allowExternalOcr))
+    const headers: Record<string, string> = {}
+    const token = readStorage(TOKEN_KEY)
+    if (token) headers.Authorization = `Bearer ${token}`
+    const csrf = getCookie('tc_csrf') ?? readStorage(CSRF_KEY)
+    if (csrf) headers['X-CSRF-Token'] = csrf
+    const res = await fetch(buildApiUrl('/v1/documents/extract'), {
+      method: 'POST',
+      credentials: 'include',
+      headers,
+      body: formData,
+    })
+    if (!res.ok) {
+      let msg = `Document upload failed (${res.status})`
+      try {
+        const j = await res.json()
+        if (typeof j.detail === 'string') msg = j.detail
+      } catch {
+        /* ignore */
+      }
+      throw new Error(msg)
+    }
+    return res.json()
+  },
+
+  adminAgentAnalytics: (days = 30, signal?: AbortSignal) =>
+    call<AgentAnalytics>(`/v1/admin/agent/analytics?days=${days}`, { signal }),
+  adminAgentConfigGet: (signal?: AbortSignal) => call<AgentRuntimeConfig>('/v1/admin/agent/config', { signal }),
+  adminAgentConfigPut: (cfg: AgentRuntimeConfig) =>
+    call<AgentRuntimeConfig>('/v1/admin/agent/config', { method: 'PUT', body: JSON.stringify(cfg) }),
 }

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api'
 import type { Metrics, Role, SourceKind } from '../types'
+import { AdminAgentAnalytics } from './AdminAgentAnalytics'
 import { LineChart } from './LineChart'
 import { nice, pct, signed } from './ui'
 
@@ -49,14 +50,21 @@ export function Learning({
   version,
   role,
   onNavigate,
+  initialSubTab = 'model',
 }: {
   version: number
   role: Role
   onNavigate: (path: string) => void
+  initialSubTab?: 'model' | 'agent'
 }) {
   const [m, setM] = useState<Metrics | null>(null)
   const [ctx, setCtx] = useState<ContextTab>('all')
+  const [section, setSection] = useState<'model' | 'agent'>(initialSubTab)
   const [err, setErr] = useState('')
+
+  useEffect(() => {
+    setSection(initialSubTab)
+  }, [initialSubTab])
 
   const load = useCallback(async (signal?: AbortSignal) => {
     try {
@@ -139,9 +147,22 @@ export function Learning({
         )}
       </div>
 
+      {role === 'admin' && (
+        <div className="subtabs">
+          <button type="button" className={`subtab ${section === 'model' ? 'active' : ''}`} onClick={() => setSection('model')}>
+            Model Learning &amp; Calibration
+          </button>
+          <button type="button" className={`subtab ${section === 'agent' ? 'active' : ''}`} onClick={() => setSection('agent')}>
+            TrustBot &amp; Support Telemetry
+          </button>
+        </div>
+      )}
+
       {err && <div className="err" role="alert">{err}</div>}
 
-      {!m || !viewMetrics ? (
+      {section === 'agent' && role === 'admin' ? (
+        <AdminAgentAnalytics />
+      ) : !m || !viewMetrics ? (
         <p className="loading">Loading model analytics…</p>
       ) : (
         <>

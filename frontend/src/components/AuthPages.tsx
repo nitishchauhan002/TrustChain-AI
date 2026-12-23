@@ -43,11 +43,13 @@ export function AuthPage({
   health,
   onSuccess,
   onSwitchMode,
+  onNavigate,
 }: {
   mode: 'login' | 'register'
   health: Health | null
   onSuccess: (user: User) => void
   onSwitchMode: (next: 'login' | 'register') => void
+  onNavigate?: (path: string) => void
 }) {
   const [username, setUsername] = useState('')
   const [displayName, setDisplayName] = useState('')
@@ -257,6 +259,19 @@ export function AuthPage({
                   Back to sign in
                 </button>
               </p>
+            )}
+            {onNavigate && (
+              <div className="auth-public-links">
+                <button type="button" className="link-btn" onClick={() => onNavigate('/')}>Home</button>
+                <span>·</span>
+                <button type="button" className="link-btn" onClick={() => onNavigate('/about')}>About Us</button>
+                <span>·</span>
+                <button type="button" className="link-btn" onClick={() => onNavigate('/support')}>Support</button>
+                <span>·</span>
+                <button type="button" className="link-btn" onClick={() => onNavigate('/privacy')}>Privacy</button>
+                <span>·</span>
+                <button type="button" className="link-btn" onClick={() => onNavigate('/terms')}>Terms</button>
+              </div>
             )}
           </div>
         </div>

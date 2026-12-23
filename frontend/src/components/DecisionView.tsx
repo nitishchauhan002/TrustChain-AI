@@ -1,11 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { api } from '../api'
 import type { Actual, Evidence, Outcome, Trace, VerificationSuggestion } from '../types'
 import { EvidenceGraph } from './EvidenceGraph'
 import { complementaryPctPair, ConfirmDialog, money, nice, pct, pp, Ring, short, signed, SourceKindBadge, VERDICT } from './ui'
 import { WhatIfPanel } from './WhatIfPanel'
 
-type DetailTab = 'overview' | 'evidence' | 'reasoning' | 'policies' | 'graph' | 'whatif' | 'outcome' | 'trace'
+export type DetailTab = 'overview' | 'evidence' | 'reasoning' | 'policies' | 'graph' | 'whatif' | 'outcome' | 'trace'
 
 const formatEvidenceValue = (e: Evidence): string => {
   const raw = e.raw_value ?? e.value
@@ -121,8 +121,25 @@ function OutcomeReport({ o }: { o: Outcome }) {
   )
 }
 
-export function DecisionView({ trace, onChanged }: { trace: Trace; onChanged: (t: Trace) => void }) {
+export function DecisionView({
+  trace,
+  onChanged,
+  requestedTab = null,
+  externalWhatIf = null,
+}: {
+  trace: Trace
+  onChanged: (t: Trace) => void
+  requestedTab?: { seq: number; tab: DetailTab } | null
+  externalWhatIf?: { seq: number; changes: Record<string, unknown> } | null
+}) {
   const [tab, setTab] = useState<DetailTab>('overview')
+  const lastTabSeqRef = useRef<number>(0)
+
+  useEffect(() => {
+    if (!requestedTab || requestedTab.seq <= lastTabSeqRef.current) return
+    lastTabSeqRef.current = requestedTab.seq
+    setTab(requestedTab.tab)
+  }, [requestedTab])
   const [pendingOutcome, setPendingOutcome] = useState<Actual | null>(null)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
@@ -166,6 +183,15 @@ export function DecisionView({ trace, onChanged }: { trace: Trace; onChanged: (t
       setErr((e as Error).message)
     } finally {
       setBusy(false)
+    }
+  }
+
+  const downloadPdf = async () => {
+    setErr('')
+    try {
+      await api.downloadDecisionPdf(trace.decision_id)
+    } catch (e) {
+      setErr((e as Error).message)
     }
   }
 
@@ -219,9 +245,17 @@ export function DecisionView({ trace, onChanged }: { trace: Trace; onChanged: (t
               </div>
               <h2>{v.label}</h2>
             </div>
-            <button type="button" className="btn ghost btn-sm" onClick={download}>
-              Download JSON Trace
-            </button>
+            <div className="action-row">
+              <button type="button" className="btn ghost btn-sm" onClick={() => void downloadPdf()}>
+                Download PDF Report
+              </button>
+              <button type="button" className="btn ghost btn-sm" onClick={() => window.print()}>
+                Print Report
+              </button>
+              <button type="button" className="btn ghost btn-sm" onClick={download}>
+                Download JSON Trace
+              </button>
+            </div>
           </div>
 
           <p className="sum">{trace.summary}</p>
@@ -918,7 +952,7 @@ export function DecisionView({ trace, onChanged }: { trace: Trace; onChanged: (t
         </section>
       )}
 
-      {tab === 'whatif' && <WhatIfPanel trace={trace} />}
+      {tab === 'whatif' && <WhatIfPanel trace={trace} externalChanges={externalWhatIf} />}
 
       {tab === 'outcome' && (
         <section className="card">

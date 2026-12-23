@@ -83,3 +83,125 @@ class WhatIfIn(BaseModel):
 
 class ResetIn(BaseModel):
     confirm: bool = True
+
+
+class AgentContextIn(BaseModel):
+    page: str = Field(default="overview", max_length=40)
+    decision_id: Optional[str] = Field(default=None, max_length=64)
+    active_tab: Optional[str] = Field(default=None, max_length=40)
+
+
+class AgentChatIn(BaseModel):
+    message: str = Field(min_length=1, max_length=2000)
+    conversation_id: Optional[str] = Field(default=None, max_length=64)
+    context: AgentContextIn = Field(default_factory=AgentContextIn)
+    language: Literal["auto", "en", "hi", "hinglish"] = "auto"
+    voice_used: bool = False
+    concise: bool = True
+
+    @field_validator("message")
+    @classmethod
+    def clean_message(cls, v: str) -> str:
+        s = v.strip()
+        if not s:
+            raise ValueError("Message cannot be blank")
+        return s
+
+
+class AgentPublicHelpIn(BaseModel):
+    message: str = Field(min_length=1, max_length=1000)
+    language: Literal["auto", "en", "hi", "hinglish"] = "auto"
+
+    @field_validator("message")
+    @classmethod
+    def clean_public_message(cls, v: str) -> str:
+        s = v.strip()
+        if not s:
+            raise ValueError("Message cannot be blank")
+        return s
+
+
+class AgentConversationRenameIn(BaseModel):
+    title: str = Field(min_length=1, max_length=100)
+
+
+class AgentFeedbackIn(BaseModel):
+    conversation_id: str = Field(min_length=1, max_length=64)
+    message_id: Optional[int] = None
+    request_id: Optional[str] = Field(default=None, max_length=64)
+    feedback: Literal["up", "down"]
+
+
+class AgentRuntimeConfigIn(BaseModel):
+    agent_enabled: bool = True
+    agent_streaming: bool = True
+    voice_enabled: bool = True
+    documents_enabled: bool = True
+    support_enabled: bool = True
+    reports_enabled: bool = True
+    max_history: int = Field(default=10, ge=2, le=40)
+    rate_limit_per_min: int = Field(default=30, ge=5, le=300)
+
+
+class SupportTicketIn(BaseModel):
+    subject: str = Field(min_length=3, max_length=120)
+    category: Literal[
+        "getting_started",
+        "account_auth",
+        "loan_application",
+        "decision_explanation",
+        "evidence_documents",
+        "trustbot_assistant",
+        "voice_troubleshooting",
+        "audit_ledger",
+        "analytics",
+        "technical_issue",
+        "privacy_security",
+    ] = "technical_issue"
+    description: str = Field(min_length=10, max_length=4000)
+    priority: Literal["low", "medium", "high", "urgent"] = "medium"
+    contact_email: str = Field(default="", max_length=120)
+    attachment_name: Optional[str] = Field(default=None, max_length=120)
+
+
+class SupportMessageIn(BaseModel):
+    message: str = Field(min_length=1, max_length=3000)
+
+
+class SupportTicketStatusIn(BaseModel):
+    status: Literal["open", "in_progress", "awaiting_user", "resolved", "closed"]
+    assigned_to: Optional[str] = Field(default=None, max_length=40)
+
+
+class PublicContactIn(BaseModel):
+    full_name: str = Field(min_length=2, max_length=80)
+    email: str = Field(min_length=5, max_length=120)
+    subject: str = Field(min_length=3, max_length=120)
+    message: str = Field(min_length=10, max_length=3000)
+
+
+class UserPreferencesIn(BaseModel):
+    language: Literal["auto", "en", "hi", "hinglish"] = "auto"
+    voice_rate: float = Field(default=1.0, ge=0.7, le=1.6)
+    voice_name: str = Field(default="", max_length=120)
+    auto_speak: bool = False
+    theme: Literal["light", "dark"] = "light"
+    notifications_enabled: bool = True
+    tour_completed: bool = False
+    save_history: bool = True
+
+
+class ChangePasswordIn(BaseModel):
+    current_password: str = Field(min_length=1, max_length=128)
+    new_password: str = Field(min_length=8, max_length=128)
+
+    @field_validator("new_password")
+    @classmethod
+    def check_new_pw(cls, v: str) -> str:
+        if not any(ch.isalpha() for ch in v) or not any(ch.isdigit() for ch in v):
+            raise ValueError("New password must include at least one letter and one number")
+        return v
+
+
+class ProfileUpdateIn(BaseModel):
+    display_name: str = Field(min_length=1, max_length=60)

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { api } from '../api'
 import type { Trace, WhatIfResponse } from '../types'
 import { nice, pct, signed, VerdictBadge } from './ui'
@@ -18,7 +18,13 @@ type EditableField =
 
 const str = (v: unknown) => (v == null ? '' : String(v))
 
-export function WhatIfPanel({ trace }: { trace: Trace }) {
+export function WhatIfPanel({
+  trace,
+  externalChanges = null,
+}: {
+  trace: Trace
+  externalChanges?: { seq: number; changes: Record<string, unknown> } | null
+}) {
   const a = trace.applicant
   const [draft, setDraft] = useState<Record<EditableField, string>>({
     requested_amount: str(a.requested_amount),
@@ -36,6 +42,26 @@ export function WhatIfPanel({ trace }: { trace: Trace }) {
   const [result, setResult] = useState<WhatIfResponse | null>(null)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
+  const lastExtSeqRef = useRef<number>(0)
+
+  useEffect(() => {
+    if (!externalChanges || externalChanges.seq <= lastExtSeqRef.current) return
+    lastExtSeqRef.current = externalChanges.seq
+    const patch: Partial<Record<EditableField, string>> = {}
+    const sanitizedChanges: Record<string, number | string | null> = {}
+    for (const [k, v] of Object.entries(externalChanges.changes)) {
+      if (k === 'applicant_name') continue
+      patch[k as EditableField] = v == null ? '' : String(v)
+      sanitizedChanges[k] = v == null ? null : (typeof v === 'number' || typeof v === 'string' ? v : String(v))
+    }
+    setDraft((prev) => ({ ...prev, ...patch }))
+    setErr('')
+    setBusy(true)
+    api.whatif(a, sanitizedChanges, trace.decision_id)
+      .then(setResult)
+      .catch((e) => setErr((e as Error).message))
+      .finally(() => setBusy(false))
+  }, [externalChanges, a, trace.decision_id])
 
   const computeChanges = () => {
     const changes: Record<string, number | string | null> = {}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { ApplicantForm } from '../types'
+import { DocumentUploadPanel } from './DocumentUploadPanel'
 
 const BASE: ApplicantForm = {
   applicant_name: 'Asha Verma',
@@ -103,6 +104,7 @@ export function DecisionForm({
   isModifiedSinceTrace = false,
   initialApplicant = null,
   hydrateKey = '',
+  externalDraft = null,
   onFormChange,
   onSubmit,
 }: {
@@ -111,6 +113,7 @@ export function DecisionForm({
   isModifiedSinceTrace?: boolean
   initialApplicant?: Record<string, unknown> | null
   hydrateKey?: string
+  externalDraft?: { seq: number; fields: Partial<ApplicantForm> } | null
   onFormChange?: (f: ApplicantForm) => void
   onSubmit: (f: ApplicantForm) => void
 }) {
@@ -118,6 +121,7 @@ export function DecisionForm({
   const [activePreset, setActivePreset] = useState<string>('Clean applicant')
   const [formErr, setFormErr] = useState('')
   const lastHydratedRef = useRef<string>('')
+  const lastDraftSeqRef = useRef<number>(0)
 
   useEffect(() => {
     if (!hydrateKey || !initialApplicant || lastHydratedRef.current === hydrateKey) return
@@ -126,6 +130,14 @@ export function DecisionForm({
     setActivePreset('')
     setFormErr('')
   }, [hydrateKey, initialApplicant])
+
+  useEffect(() => {
+    if (!externalDraft || externalDraft.seq <= lastDraftSeqRef.current) return
+    lastDraftSeqRef.current = externalDraft.seq
+    setF((prev) => ({ ...prev, ...externalDraft.fields }))
+    setActivePreset('')
+    setFormErr('')
+  }, [externalDraft])
 
   useEffect(() => {
     onFormChange?.(f)
@@ -277,6 +289,14 @@ export function DecisionForm({
         </div>
       </div>
 
+      <DocumentUploadPanel
+        onApplyExtracted={(fields) => {
+          setF((prev) => ({ ...prev, ...fields }))
+          setActivePreset('')
+          setFormErr('')
+        }}
+      />
+
       <div className="form-section">
         <div className="form-section-title">1. Applicant Information</div>
         <div className="form">
@@ -294,6 +314,14 @@ export function DecisionForm({
         </div>
       </div>
 
+      <DocumentUploadPanel
+        onApplyExtracted={(fields) => {
+          setF((prev) => ({ ...prev, ...fields }))
+          setActivePreset('')
+          setFormErr('')
+        }}
+      />
+
       <div className="form-section">
         <div className="form-section-title">2. Loan Details</div>
         <div className="form">
@@ -301,6 +329,14 @@ export function DecisionForm({
           {numField('tenure_months', 'Loan Tenure', { unit: 'months', hint: '3–360', required: true, min: 3, max: 360, step: '1' })}
         </div>
       </div>
+
+      <DocumentUploadPanel
+        onApplyExtracted={(fields) => {
+          setF((prev) => ({ ...prev, ...fields }))
+          setActivePreset('')
+          setFormErr('')
+        }}
+      />
 
       <div className="form-section">
         <div className="form-section-title">3. Income &amp; Affordability</div>
@@ -324,6 +360,14 @@ export function DecisionForm({
         </div>
       </div>
 
+      <DocumentUploadPanel
+        onApplyExtracted={(fields) => {
+          setF((prev) => ({ ...prev, ...fields }))
+          setActivePreset('')
+          setFormErr('')
+        }}
+      />
+
       <div className="form-section">
         <div className="form-section-title">4. Credit &amp; Banking Behavior</div>
         <div className="form">
@@ -331,6 +375,14 @@ export function DecisionForm({
           {numField('bounced_cheques', 'Bounced Cheques', { unit: 'last 12m', hint: 'e.g. 0', min: 0, max: 100, step: '1' })}
         </div>
       </div>
+
+      <DocumentUploadPanel
+        onApplyExtracted={(fields) => {
+          setF((prev) => ({ ...prev, ...fields }))
+          setActivePreset('')
+          setFormErr('')
+        }}
+      />
 
       <div className="form-section">
         <div className="form-section-title">5. Employment Information</div>
@@ -360,6 +412,14 @@ export function DecisionForm({
           </div>
         </div>
       </div>
+
+      <DocumentUploadPanel
+        onApplyExtracted={(fields) => {
+          setF((prev) => ({ ...prev, ...fields }))
+          setActivePreset('')
+          setFormErr('')
+        }}
+      />
 
       <div className="form-section">
         <div className="form-section-title">6. Additional Evidence (Inferred)</div>

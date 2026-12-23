@@ -642,3 +642,234 @@ export interface ApplicantForm {
   bounced_cheques: string
   notes: string
 }
+
+export type AgentLanguage = 'auto' | 'en' | 'hi' | 'hinglish'
+
+export interface AgentAction {
+  type: 'navigate' | 'apply_form_draft' | 'confirm_whatif' | 'download_report'
+  label: string
+  target?: string
+  path?: string
+  tab?: string
+  payload?: Record<string, unknown>
+}
+
+export interface AgentActivity {
+  request_id: string
+  latency_ms: number
+  model: string
+  data_source: string
+  fallback_used: boolean
+  tools_executed: { name: string; status: string }[]
+}
+
+export interface AgentStatus {
+  enabled: boolean
+  streaming?: boolean
+  voice_enabled?: boolean
+  llm_ready: boolean
+  provider: string
+  model: string
+  max_history: number
+  supported_languages: AgentLanguage[]
+  voice_mode: string
+}
+
+export interface AgentChatResponse {
+  message: string
+  language: 'en' | 'hi' | 'hinglish'
+  suggested_questions: string[]
+  actions: AgentAction[]
+  sources: string[]
+  conversation_id?: string
+  message_id?: number | null
+  request_id?: string
+  mode: string
+  fallback_used: boolean
+  fallback_reason?: string | null
+  has_financial_data?: boolean
+  token_usage?: { prompt_tokens: number; completion_tokens: number; total_tokens: number } | null
+  activity?: AgentActivity
+}
+
+export interface AgentConversation {
+  conversation_id: string
+  title: string
+  decision_id?: string | null
+  created_at: string
+  updated_at: string
+  message_count: number
+}
+
+export interface AgentWhatIfComparison {
+  decision_id: string
+  dry_run: boolean
+  ledger_mutated: boolean
+  changes: Record<string, unknown>
+  base: {
+    requested_amount?: number
+    credit_score?: number | null
+    existing_emi?: number | null
+    p_repay: number
+    confidence: number
+    decision: Decision
+  }
+  modified: {
+    requested_amount?: number
+    credit_score?: number | null
+    existing_emi?: number | null
+    p_repay: number
+    confidence: number
+    decision: Decision
+  }
+}
+
+export interface HelpArticle {
+  id: string
+  category: string
+  category_label: string
+  title: string
+  summary: string
+  body: string
+}
+
+export interface SupportTicket {
+  ticket_id: string
+  username: string | null
+  full_name: string
+  contact_email: string
+  subject: string
+  category: string
+  description: string
+  priority: 'low' | 'medium' | 'high' | 'urgent'
+  status: 'open' | 'in_progress' | 'awaiting_user' | 'resolved' | 'closed'
+  assigned_to: string | null
+  is_public: boolean
+  created_at: string
+  updated_at: string
+  messages?: {
+    id: number
+    sender_username: string
+    sender_role: string
+    message: string
+    attachment_name: string | null
+    created_at: string
+  }[]
+}
+
+export interface NotificationItem {
+  id: number
+  category: string
+  title: string
+  message: string
+  link_path: string
+  is_read: boolean
+  created_at: string
+}
+
+export interface NotificationFeed {
+  unread_count: number
+  items: NotificationItem[]
+}
+
+export interface UserPreferences {
+  language: AgentLanguage
+  voice_rate: number
+  voice_name: string
+  auto_speak: boolean
+  theme: 'light' | 'dark'
+  notifications_enabled: boolean
+  tour_completed: boolean
+  save_history: boolean
+  updated_at?: string | null
+}
+
+export interface ExtractedDocumentItem {
+  field: string
+  label: string
+  value: string | number
+  page: number
+  extraction_method: string
+  uncertainty: string
+  verification_status: string
+  source_document: string
+}
+
+export interface DocumentExtractionResult {
+  filename: string
+  file_type: string
+  document_category: string
+  page_count: number
+  extraction_mode: string
+  verification_status: string
+  authenticity_note: string
+  ocr_note?: string | null
+  extracted_items: ExtractedDocumentItem[]
+  text_preview: string
+  temporary_file_cleaned: boolean
+}
+
+export interface PublicMeta {
+  product_name: string
+  product_version: string
+  tagline: string
+  github_url: string
+  contact_email?: string | null
+  team: {
+    name: string
+    role: string
+    bio?: string
+    avatar_url?: string
+    github?: string
+    linkedin?: string
+  }[]
+  disclaimer: string
+}
+
+export interface AgentRuntimeConfig {
+  agent_enabled: boolean
+  agent_streaming: boolean
+  voice_enabled: boolean
+  documents_enabled: boolean
+  support_enabled: boolean
+  reports_enabled: boolean
+  max_history: number
+  rate_limit_per_min: number
+}
+
+export interface AgentAnalytics {
+  days: number
+  total_conversations: number
+  total_messages: number
+  total_requests: number
+  active_users: number
+  successful_requests: number
+  failed_requests: number
+  blocked_actions: number
+  rate_limit_events: number
+  fallback_responses: number
+  voice_interactions: number
+  avg_latency_ms: number
+  p50_latency_ms: number
+  p95_latency_ms: number
+  token_usage: { prompt_tokens: number; completion_tokens: number; total_tokens: number }
+  tool_counts: Record<string, number>
+  feedback_counts: { up: number; down: number }
+  support_tickets: Record<string, number>
+  daily_trend: { date: string; requests: number }[]
+  runtime_config: AgentRuntimeConfig
+}
+
+export interface AgentHistoryMessage {
+  id: number
+  role: 'user' | 'assistant'
+  content: string
+  language: string
+  meta?: Record<string, unknown>
+  created_at: string
+}
+
+export interface AgentHistoryResponse {
+  conversation_id: string | null
+  messages: AgentHistoryMessage[]
+}
